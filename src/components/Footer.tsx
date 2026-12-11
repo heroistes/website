@@ -349,7 +349,8 @@ export default function Footer({
               {message}
             </p>
             <p className={styles.privacy}>
-              {cf?.privacyText || footer.privacy.text} <a href={clean(cf?.privacyLink?.href) || footer.privacy.link.href}>{cf?.privacyLink?.label || footer.privacy.link.label}</a>
+              {/* Phrase sur les données masquée (demande client, 11/12/2026) : seul le lien reste */}
+              <a href={clean(cf?.privacyLink?.href) || footer.privacy.link.href}>{cf?.privacyLink?.label || footer.privacy.link.label}</a>
             </p>
           </form>
         </div>

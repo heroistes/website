@@ -213,6 +213,13 @@ const cardFields: Field[] = [
     ],
   }),
   defineField({
+    name: "hidden",
+    title: "Masquer du site",
+    description: "Retire le cas de partout (accueil, Cas clients, expertises, précédent / suivant) ; sa page renvoie une 404. Décocher pour le réafficher.",
+    type: "boolean",
+    initialValue: false,
+  }),
+  defineField({
     name: "soon",
     title: "Projet en cours",
     description: "Carte visible avec « Bientôt disponible », sans lien, et absente des projets précédent / suivant.",

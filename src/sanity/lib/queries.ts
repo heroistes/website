@@ -28,7 +28,7 @@ export const HOME_QUERY = defineQuery(`*[_type == "homePage" && language == "fr"
   casClients{
     ...,
     image${IMG},
-    cases[]->${CARD}
+    cases[@->hidden != true]->${CARD}
   }
 }`);
 
@@ -38,7 +38,7 @@ export const CONTACT_FORM_QUERY = defineQuery(
 
 export const CONTACT_LEAD_QUERY = defineQuery(`*[_type == "homePage" && language == "fr"][0]{ contactLead }`);
 
-export const CASE_STUDY_QUERY = defineQuery(`*[_type == "caseStudy" && language == "fr" && slug.current == $slug][0]{
+export const CASE_STUDY_QUERY = defineQuery(`*[_type == "caseStudy" && language == "fr" && slug.current == $slug && hidden != true][0]{
   ...,
   "slug": slug.current,
   image${IMG}, background${IMG}, logo${IMG},
@@ -54,14 +54,14 @@ export const CASE_STUDY_QUERY = defineQuery(`*[_type == "caseStudy" && language 
 export const CASES_PAGE_QUERY = defineQuery(`*[_type == "casesPage" && language == "fr"][0]{
   ...,
   seo{ ..., image${IMG} },
-  cases[]->${CARD}
+  cases[@->hidden != true]->${CARD}
 }`);
 
 export const EXPERTISE_QUERY = defineQuery(`*[_type == "expertisePage" && _id == $id][0]{
   ...,
   image${IMG}, detailImage${IMG},
   seo{ ..., image${IMG} },
-  cases[]->${CARD}
+  cases[@->hidden != true]->${CARD}
 }`);
 
 export const EXPERTISE_NAMES_QUERY = defineQuery(`*[_type == "expertisePage" && language == "fr"]{ _id, name }`);
@@ -69,5 +69,5 @@ export const EXPERTISE_NAMES_QUERY = defineQuery(`*[_type == "expertisePage" && 
 export const AGENCE_QUERY = defineQuery(`*[_type == "agencePage" && language == "fr"][0]{ ..., seo{ ..., image${IMG} } }`);
 
 export const CASE_SLUGS_QUERY = defineQuery(
-  `*[_type == "caseStudy" && language == "fr" && defined(slug.current)]{ "slug": slug.current }`,
+  `*[_type == "caseStudy" && language == "fr" && defined(slug.current) && hidden != true]{ "slug": slug.current }`,
 );
