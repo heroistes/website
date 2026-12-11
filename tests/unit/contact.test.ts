@@ -114,7 +114,7 @@ describe("handleContact : Sanity indisponible (§8.2)", () => {
   });
   test("configuration de repli : téléphone et sujet obligatoires, destinataire par défaut ou CONTACT_TO_EMAIL", () => {
     const f = fallbackContactForm({});
-    expect(f.recipient).toBe("contact@uxtreampro.com");
+    expect(f.recipient).toBe("contact@heroistes.com");
     expect(validateContact({ ...valid(), phone: "", subject: "" }, f)).toMatchObject({
       ok: false,
       errors: { phone: expect.any(String), subject: expect.any(String) },
@@ -225,5 +225,29 @@ describe("validateContact : durcissement", () => {
     for (const bad of ["a@b.fr,c@d.fr", "a@b.fr;c@d.fr", "<a@b.fr>", 'a"b@c.fr', "a@b.fr\nBcc: x@y.fr"]) {
       expect(validateContact(valid({ email: bad }), form)).toMatchObject({ ok: false, errors: { email: expect.any(String) } });
     }
+  });
+});
+
+describe("captcha (Turnstile)", () => {
+  test("jeton refusé : 400, ni copie ni e-mail", async () => {
+    const deps = { ...fakeDeps(), verifyCaptcha: vi.fn(async () => false) };
+    expect(await handleContact({ ...valid(), captcha: "mauvais" }, deps)).toMatchObject({ status: 400 });
+    expect(deps.verifyCaptcha).toHaveBeenCalledWith("mauvais");
+    expect(deps.saveCopy).not.toHaveBeenCalled();
+    expect(deps.sendEmail).not.toHaveBeenCalled();
+  });
+  test("jeton accepté : la demande part", async () => {
+    const deps = { ...fakeDeps(), verifyCaptcha: vi.fn(async () => true) };
+    expect(await handleContact({ ...valid(), captcha: "ok" }, deps)).toMatchObject({ status: 200 });
+    expect(deps.sendEmail).toHaveBeenCalled();
+  });
+  test("verifyTurnstile : jeton absent refusé sans appel réseau, réponse Cloudflare respectée", async () => {
+    const { verifyTurnstile } = await import("@/lib/contact/turnstile");
+    const fetcher = vi.fn(async () => Response.json({ success: true }));
+    expect(await verifyTurnstile("", "s", undefined, fetcher as unknown as typeof fetch)).toBe(false);
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(await verifyTurnstile("t", "s", "1.2.3.4", fetcher as unknown as typeof fetch)).toBe(true);
+    const refus = vi.fn(async () => Response.json({ success: false }));
+    expect(await verifyTurnstile("t", "s", undefined, refus as unknown as typeof fetch)).toBe(false);
   });
 });

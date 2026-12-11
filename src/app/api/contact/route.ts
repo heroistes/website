@@ -6,6 +6,7 @@ import { buildDeps } from "@/lib/contact/deps";
 import { getIpSalt, hashIp } from "@/lib/contact/rateLimit";
 import { fallbackContactForm } from "@/lib/contact/defaults";
 import { handleContact } from "@/lib/contact/send";
+import { turnstileSecret, verifyTurnstile } from "@/lib/contact/turnstile";
 import type { CONTACT_FORM_QUERY_RESULT } from "../../../../sanity.types";
 
 const json = (status: number, body: Record<string, unknown>) =>
@@ -60,6 +61,10 @@ export async function POST(request: Request) {
       : undefined;
 
     const deps = buildDeps({ form, ipHash: hashIp(ip, getIpSalt()), env: process.env, writeClient, e2e });
+    // Captcha Turnstile (sauf tests de bout en bout) ; sans clé secrète en production, il est désactivé.
+    const secret = turnstileSecret(process.env);
+    if (secret && !e2e) deps.verifyCaptcha = (token) => verifyTurnstile(token, secret, ip === "inconnue" ? undefined : ip);
+    else if (!secret) console.warn("[contact] TURNSTILE_SECRET_KEY absente : captcha désactivé");
     const { status, message, errors } = await handleContact(input, deps);
     return json(status, errors ? { message, errors } : { message });
   } catch (e) {

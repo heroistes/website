@@ -8,6 +8,8 @@ export type ContactDeps = {
   saveCopy(data: ContactData): Promise<string | null>;
   markEmail(id: string, status: "envoyé" | "échec"): Promise<void>;
   sendEmail(data: ContactData, to: string): Promise<void>;
+  /** Captcha (Turnstile) : absent = désactivé. */
+  verifyCaptcha?(token: unknown): Promise<boolean>;
 };
 
 export type ContactResult = { status: 200 | 400 | 429 | 502; message: string; errors?: ContactErrors };
@@ -17,6 +19,7 @@ const FALLBACK = {
   invalid: "Certains champs sont incomplets ou invalides.",
   rate: "Trop de demandes. Réessayez plus tard.",
   error: "L’envoi n’a pas abouti. Réessayez dans un instant.",
+  captcha: "La vérification anti-robot n’a pas abouti. Patientez un instant, puis renvoyez le formulaire.",
 };
 
 export async function handleContact(input: Record<string, unknown>, deps: ContactDeps): Promise<ContactResult> {
@@ -25,6 +28,9 @@ export async function handleContact(input: Record<string, unknown>, deps: Contac
 
   // Champ piège : un robot le remplit ; on feint le succès sans rien enregistrer ni envoyer.
   if (typeof input.website === "string" && input.website.trim() !== "") return { status: 200, message: success };
+
+  // Captcha : vérifié avant tout enregistrement ou envoi.
+  if (deps.verifyCaptcha && !(await deps.verifyCaptcha(input.captcha))) return { status: 400, message: FALLBACK.captcha };
 
   const v = validateContact(input, form);
   if (!v.ok) return { status: 400, message: FALLBACK.invalid, errors: v.errors };

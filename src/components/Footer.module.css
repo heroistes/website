@@ -463,3 +463,10 @@
     font-size: 12px;
   }
 }
+
+/* Captcha Turnstile : invisible la plupart du temps ; aligné sur les champs quand il demande une case à cocher */
+.captcha {
+  margin-left: calc(33 * var(--u));
+  max-width: 400px;
+  margin-bottom: calc(-34 * var(--u)); /* annule l'écart du formulaire tant que le captcha reste invisible */
+}

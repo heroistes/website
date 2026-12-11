@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Turnstile from "@/components/Turnstile";
+import { TEST_SITE_KEY } from "@/lib/contact/turnstile";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RichText from "@/components/RichText";
@@ -84,6 +86,10 @@ function formFields(cf: ContactFormConfig | null): FormField[] {
  * Mécanique : la zone chevauche le dernier écran des engagements (marge −100svh) et réserve deux écrans
  * de défilement ; la piste (titre à gauche du footer) y reste collée en haut le temps du glissement.
  */
+/** Clé publique du captcha (référence directe : Next l'inscrit au build). Clé de test en développement. */
+const CAPTCHA_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || (process.env.NODE_ENV !== "production" ? TEST_SITE_KEY : "");
+
 export default function Footer({
   lead,
   settings,
@@ -111,15 +117,18 @@ export default function Footer({
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
     const formEl = e.currentTarget;
-    const body = Object.fromEntries(new FormData(formEl).entries());
     setStatus("sending");
     setMessage("");
     setErrors({});
+    // Captcha encore en cours de vérification : on attend son jeton (5 s au plus)
+    for (let i = 0; CAPTCHA_SITE_KEY && i < 25 && !new FormData(formEl).get("captcha"); i++) await new Promise((r) => setTimeout(r, 200));
+    const body = Object.fromEntries(new FormData(formEl).entries());
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -138,9 +147,11 @@ export default function Footer({
         setStatus("error");
       }
       setMessage(json.message || (res.ok ? "" : GENERIC_ERROR));
+      setCaptchaReset((n) => n + 1); // un jeton ne sert qu'une fois
     } catch {
       setMessage(GENERIC_ERROR);
       setStatus("error");
+      setCaptchaReset((n) => n + 1);
     }
   }
 
@@ -338,6 +349,7 @@ export default function Footer({
             <div className={styles.trap} aria-hidden="true">
               <input type="text" name="website" tabIndex={-1} autoComplete="off" />
             </div>
+            {CAPTCHA_SITE_KEY && <Turnstile siteKey={CAPTCHA_SITE_KEY} resetKey={captchaReset} className={styles.captcha} />}
             <button type="submit" className={`btn btn-primary ${styles.send}`} disabled={status === "sending"}>
               {cf?.submitLabel || footer.submit}
             </button>
@@ -348,10 +360,7 @@ export default function Footer({
             >
               {message}
             </p>
-            <p className={styles.privacy}>
-              {/* Phrase sur les données masquée (demande client, 11/12/2026) : seul le lien reste */}
-              <a href={clean(cf?.privacyLink?.href) || footer.privacy.link.href}>{cf?.privacyLink?.label || footer.privacy.link.label}</a>
-            </p>
+            {/* Phrase sur les données et lien de confidentialité retirés (demande client, 11/12/2026) */}
           </form>
         </div>
         </div>
