@@ -31,7 +31,7 @@ const footer = {
   visual: "/images/footer-visuel.webp",
   visualAlt: "Personne tenant un skateboard en ville, à côté du symbole Héroïstes",
   brand: "Héroïstes",
-  baseline: "Héros du R.O.I.",
+  baseline: "Héros du R.O.I",
   newsletter: {
     title: "Restez informé",
     placeholder: "votre_adresse@email.com",
