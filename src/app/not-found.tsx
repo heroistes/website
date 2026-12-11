@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SiteHeader anchorBase="/" />
+      <SiteHeader anchorBase="/" contactBase="/" />
       <main className={styles.page} data-tone="dark">
         <div className={styles.bg} aria-hidden="true" />
         {/* Voyants de la machine, calés sur la photo (repère 1920 × 1080, même cadrage que le fond) */}

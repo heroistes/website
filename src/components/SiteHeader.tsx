@@ -7,14 +7,16 @@ import type { SETTINGS_QUERY_RESULT } from "../../sanity.types";
 /** Header alimenté par les Réglages ; repli sur les valeurs par défaut si absents. Réutilisable par toutes les pages. */
 export default async function SiteHeader({
   anchorBase,
+  contactBase,
   current,
 }: {
   anchorBase?: string;
+  contactBase?: string;
   /** Entrée du menu correspondant à la page affichée. */
   current?: NavKey;
 }) {
   const options = await getDynamicFetchOptions();
   const { data } = await cachedFetch({ query: SETTINGS_QUERY, ...options });
   const settings = data as SETTINGS_QUERY_RESULT;
-  return <Header navLabels={settings?.navLabels} cta={settings?.headerCta} anchorBase={anchorBase} current={current} />;
+  return <Header navLabels={settings?.navLabels} cta={settings?.headerCta} anchorBase={anchorBase} contactBase={contactBase} current={current} />;
 }

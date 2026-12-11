@@ -1,5 +1,4 @@
 import RichText from "@/components/RichText";
-import Link from "next/link";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import WaveWord from "./WaveWord";
@@ -55,10 +54,12 @@ export default function EngagementPanel({ item, index, doc }: { item: Engagement
       </div>
 
       <a href="#expertises" className={`btn btn-ghost ${styles.cta}`}>Découvrez nos expertises</a>
-      <Link href="/cas-clients" className={styles.cases}>
+      {/* Lien classique comme le reste du site : rechargement complet, l'accueil (WebGL, défilement piloté) n'a pas à se démonter */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+      <a href="/cas-clients" className={styles.cases}>
         <small>Voir nos</small>
         Cas clients
-      </Link>
+      </a>
     </article>
   );
 }

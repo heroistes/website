@@ -35,12 +35,15 @@ export default function Header({
   navLabels,
   cta,
   anchorBase = "",
+  contactBase = "",
   current,
 }: {
   /** Entrée correspondant à la page affichée. */
   current?: NavKey;
   /** Préfixe des liens `#ancre` : « / » hors de l'accueil, pour y revenir. */
   anchorBase?: string;
+  /** Préfixe de « #contact » : vide quand la page a le formulaire en pied de page, « / » sinon (page 404). */
+  contactBase?: string;
   navLabels?: NavLabels | null;
   cta?: { label?: string | null; href?: string | null } | null;
 }) {
@@ -54,7 +57,8 @@ export default function Header({
   const closeTimer = useRef(0);
   const lenisRef = useLenis();
   // Le formulaire (#contact) est dans le footer de chaque page : ce lien reste sur la page courante.
-  const to = (href: string) => (href.startsWith("#") && href !== "#contact" ? `${anchorBase}${href}` : href);
+  const to = (href: string) =>
+    href === "#contact" ? `${contactBase}${href}` : href.startsWith("#") ? `${anchorBase}${href}` : href;
 
   const openMenu = (i: number) => {
     clearTimeout(closeTimer.current);
@@ -108,7 +112,7 @@ export default function Header({
           <span />
           <span />
         </div>
-        <a href={to("#accueil")} className={styles.brand} aria-label="Héroïstes, retour à l'accueil" onClick={navigate}>
+        <a href={anchorBase ? "/" : "#accueil"} className={styles.brand} aria-label="Héroïstes, retour à l'accueil" onClick={navigate}>
           {/* Deux variantes du symbole : la bonne s'affiche selon le fond (voir Header.module.css) */}
           <span className={styles.markWrap}>
             <LogoMark className={`${styles.mark} ${styles.markDark}`} variant="dark" />
