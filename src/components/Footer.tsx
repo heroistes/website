@@ -6,6 +6,7 @@ import { TEST_SITE_KEY } from "@/lib/contact/turnstile";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RichText from "@/components/RichText";
+import { LogoMark } from "@/components/Logo";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import type { SETTINGS_QUERY_RESULT } from "../../sanity.types";
@@ -97,6 +98,7 @@ export default function Footer({
   staticTone,
   flat = false,
   hideTitle = false,
+  visualMark = false,
 }: {
   lead: string[];
   /** Page à fond clair fixe (pages détail) : aucun changement de ton du header au défilement. */
@@ -108,6 +110,8 @@ export default function Footer({
   flat?: boolean;
   /** Masque le panneau « Votre prochaine étape » (une section de la page le remplace). */
   hideTitle?: boolean;
+  /** Symbole Héroïstes superposé au bord droit de la photo (maquette « Footer »), sans lien. */
+  visualMark?: boolean;
   settings: Pick<NonNullable<SETTINGS_QUERY_RESULT>, "_id" | "_type" | "footer" | "social"> | null;
   /** Configuration du formulaire de contact (Sanity) ; repli sur les valeurs par défaut si absente. */
   contactForm?: ContactFormConfig | null;
@@ -157,6 +161,7 @@ export default function Footer({
 
   const f = settings?.footer;
   const visualSrc = imageUrl(f?.visual, 652, 436);
+  const framedSrc = visualMark ? imageUrl(f?.visual, 536, 436) : null;
   const visualAlt = visualSrc ? clean(f?.visual?.alt) || footer.visualAlt : footer.visualAlt;
   const email = f?.email || footer.email;
   const emailHref = clean(email);
@@ -250,6 +255,14 @@ export default function Footer({
 
         {/* Colonne gauche : marque, newsletter, contact */}
         <div className={styles.brandCol}>
+          {framedSrc ? (
+            <div className={`${styles.visual} ${styles.visualFrame}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={framedSrc} alt={visualAlt} width={536} height={436} loading="lazy" />
+              <LogoMark className={styles.visualMark} variant="light" />
+            </div>
+          ) : (
+          <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className={styles.visual}
@@ -260,6 +273,8 @@ export default function Footer({
             loading="lazy"
             data-sanity={visualSrc && settings ? editAttr({ _id: clean(settings._id), _type: clean(settings._type) }, "footer.visual") : undefined}
           />
+          </>
+          )}
 
           <p className={styles.brand}>
             {footer.brand}

@@ -3,19 +3,3 @@
   display: none;
 }
 
-/* Logo du header (symbole + nom), sans lien, mêmes cotes que le header du site */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: max(10px, calc(14 * var(--u)));
-  padding: calc(26 * var(--u) + env(safe-area-inset-top, 0px)) var(--gut) 0;
-  background: var(--fond-clair);
-  color: var(--encre);
-  font-family: var(--font-brand);
-  font-size: max(20px, calc(26 * var(--u)));
-  line-height: 1;
-}
-.mark {
-  width: max(22px, calc(34 * var(--u)));
-  height: auto;
-}

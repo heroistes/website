@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
-import { LogoMark } from "@/components/Logo";
 import { isMaintenanceOn } from "@/lib/maintenance";
 import styles from "./contact.module.css";
 
@@ -18,11 +17,7 @@ export default function ContactPage() {
   if (!isMaintenanceOn()) notFound();
   return (
     <main className={styles.page}>
-      <div className={styles.brand}>
-        <LogoMark className={styles.mark} variant="light" />
-        <span>Héroïstes</span>
-      </div>
-      <SiteFooter lead={[]} staticTone="light" flat hideTitle />
+      <SiteFooter lead={[]} staticTone="light" flat hideTitle visualMark />
     </main>
   );
 }
