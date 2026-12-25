@@ -1,5 +1,7 @@
 /**
  * Textes des pages légales, fournis par le client (document du 16/12/2026).
+ * Politique de confidentialité adaptée à l'état réel du site le 25/12/2026 (choix client) : à compléter le jour où
+ * la newsletter, une mesure d'audience ou un bandeau cookies sont mis en service.
  * Paragraphe : une chaîne ; liste : un tableau de chaînes. Lien dans le texte : [libellé](adresse).
  */
 export type LegalBlock = string | string[];
@@ -79,8 +81,7 @@ export const politiqueConfidentialite: LegalContent = {
       blocks: [
         [
           "Via le formulaire « Démarrez votre projet » : nom, prénom, e-mail, téléphone, sujet et description de votre projet.",
-          "Via l’inscription à la newsletter : votre adresse e-mail.",
-          "Lors de votre navigation : des données techniques (pages consultées, type d’appareil, adresse IP) collectées par des cookies, uniquement avec votre accord pour ceux qui ne sont pas indispensables.",
+          "Lors de l’envoi du formulaire : votre adresse IP, pour le contrôle anti-robot et la limitation des envois répétés. Nous n’en conservons qu’une empreinte chiffrée.",
         ],
       ],
     },
@@ -90,15 +91,14 @@ export const politiqueConfidentialite: LegalContent = {
         [
           "Répondre à votre demande, échanger sur votre projet et vous adresser une proposition : mesures précontractuelles prises à votre demande.",
           "Assurer le suivi de la relation commerciale : intérêt légitime d’HÉROÏSTES.",
-          "Vous envoyer notre newsletter : votre consentement, que vous pouvez retirer à tout moment via le lien de désinscription présent dans chaque envoi.",
-          "Mesurer l’audience du site et améliorer ses contenus : votre consentement.",
+          "Protéger le formulaire contre les robots et les envois abusifs : intérêt légitime d’HÉROÏSTES.",
         ],
       ],
     },
     {
       title: "Destinataires",
       blocks: [
-        "Vos données sont destinées aux équipes HÉROÏSTES en charge de votre demande. Elles sont traitées par nos prestataires techniques, dans la limite de leur mission : Vercel (hébergement du site), Sanity (gestion des contenus) et Resend (envoi des e-mails liés au formulaire). Elles ne sont jamais vendues ni louées.",
+        "Vos données sont destinées aux équipes HÉROÏSTES en charge de votre demande. Elles sont traitées par nos prestataires techniques, dans la limite de leur mission : Vercel (hébergement du site), Sanity (gestion des contenus et enregistrement des demandes), Resend (envoi des e-mails liés au formulaire) et Cloudflare (contrôle anti-robot du formulaire). Elles ne sont jamais vendues ni louées.",
       ],
     },
     {
@@ -113,15 +113,13 @@ export const politiqueConfidentialite: LegalContent = {
         [
           "Demandes de contact sans suite : 3\u00a0ans à compter du dernier échange.",
           "Données clients : pendant la relation commerciale, puis selon les durées légales de conservation.",
-          "Newsletter : jusqu’à votre désinscription.",
-          "Cookies : 13\u00a0mois au plus, et votre choix est conservé 6\u00a0mois.",
         ],
       ],
     },
     {
       title: "Cookies",
       blocks: [
-        "Au premier accès, un bandeau vous permet d’accepter, de refuser ou de paramétrer les cookies non indispensables. Vous pouvez modifier votre choix à tout moment via le lien « Gestion des cookies » en bas de chaque page. Les cookies strictement nécessaires au fonctionnement du site ne demandent pas de consentement.",
+        "Le site n’utilise aucun cookie publicitaire ni cookie de mesure d’audience. Seuls des cookies strictement nécessaires à son fonctionnement et à la sécurité du formulaire peuvent être déposés : ils ne demandent pas de consentement.",
       ],
     },
     {
