@@ -1,5 +1,6 @@
-/* Mode maintenance : aucun lien vers l'extérieur de la page (LinkedIn). L'adresse e-mail reste affichée. */
-.page a[target="_blank"] {
+/* Mode maintenance : aucun lien vers une autre page (LinkedIn, pages légales). L'adresse e-mail reste affichée. */
+.page a[target="_blank"],
+.page [data-legal] {
   display: none;
 }
 

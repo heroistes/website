@@ -332,6 +332,9 @@
   text-align: center;
 }
 .privacy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(28 * var(--u));
   margin: calc(-14 * var(--u)) 0 0 calc(33 * var(--u));
   font-size: max(11px, calc(13 * var(--u)));
   color: #595959; /* contraste AA sur le fond clair */;
@@ -342,6 +345,13 @@
 }
 .privacy a:hover {
   color: var(--encre);
+}
+.privacy a:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 3px;
+}
+.newsletter .privacy {
+  margin: calc(20 * var(--u)) 0 0;
 }
 
 /* ---------- Pages détail : footer vertical dans le flux ----------
@@ -467,9 +477,12 @@
   .linkedin {
     width: 44px;
   }
+  .privacy {
+    column-gap: 24px;
+  }
   .privacy a {
     display: inline-block;
-    padding: 12px 0;
+    padding: 14px 0;
   }
   .send {
     margin-left: 0;

@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RichText from "@/components/RichText";
 import { LogoMark } from "@/components/Logo";
+import { legalLinks } from "@/content/legal";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import type { SETTINGS_QUERY_RESULT } from "../../sanity.types";
@@ -27,10 +28,6 @@ const footer = {
   ],
   description: { name: "description", label: "Description du projet", placeholder: "Description ici" },
   submit: "Envoyer ma demande",
-  privacy: {
-    text: "Vos données servent uniquement à vous recontacter au sujet de votre demande.",
-    link: { label: "Politique de confidentialité", href: "/politique-de-confidentialite/" },
-  },
   visual: "/images/footer-visuel.webp",
   visualAlt: "Personne tenant un skateboard en ville, à côté du symbole Héroïstes",
   brand: "Héroïstes",
@@ -49,6 +46,19 @@ const footer = {
 gsap.registerPlugin(ScrollTrigger);
 
 const GENERIC_ERROR = "L’envoi n’a pas abouti. Réessayez dans un instant.";
+
+/** Liens vers les pages légales, sous le formulaire et sous la newsletter (masqués en mode maintenance, voir contact.module.css). */
+function LegalLinks() {
+  return (
+    <p className={styles.privacy} data-legal>
+      {legalLinks.map((l) => (
+        <a key={l.href} href={l.href}>
+          {l.label}
+        </a>
+      ))}
+    </p>
+  );
+}
 
 type FormField = {
   key: "lastName" | "firstName" | "email" | "phone" | "subject" | "description";
@@ -299,6 +309,7 @@ export default function Footer({
             <button type="submit" className={styles.subscribe}>
               {footer.newsletter.submit}
             </button>
+            <LegalLinks />
           </form>
 
           <a className={styles.linkedin} href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Héroïstes sur LinkedIn">
@@ -375,7 +386,8 @@ export default function Footer({
             >
               {message}
             </p>
-            {/* Phrase sur les données et lien de confidentialité retirés (demande client, 11/12/2026) */}
+            {/* Phrase sur les données retirée (demande client, 11/12/2026) ; liens légaux ajoutés (demande client, 25/12/2026) */}
+            <LegalLinks />
           </form>
         </div>
         </div>
