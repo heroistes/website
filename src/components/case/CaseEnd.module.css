@@ -510,11 +510,18 @@
   .stats {
     min-height: 0;
   }
-  /* colonne unique : les retours à la ligne prévus pour l'ordinateur sont ignorés, le texte tient sur une ligne */
+  /* colonne unique : les retours à la ligne prévus pour l'ordinateur sont ignorés, le texte tient sur une ligne ; trop long, il se partage en deux lignes équilibrées */
   .statText {
     max-width: none;
     margin-top: 12px;
     white-space: normal;
+    text-wrap: balance;
+  }
+  /* « + » plus épais : trop fin pour se lire sur un téléphone */
+  .plus {
+    background-size:
+      100% max(3px, 0.05em),
+      max(3px, 0.05em) 100%;
   }
   .summary {
     max-width: 640px;
