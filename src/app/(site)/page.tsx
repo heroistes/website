@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import HorizontalScroll from "@/components/home/HorizontalScroll";
@@ -11,10 +13,14 @@ import LogosBand from "@/components/home/LogosBand";
 import Besoins from "@/components/home/Besoins";
 import Expertises, { ExpertisesBackground } from "@/components/home/Expertises";
 import CasClients from "@/components/home/CasClients";
+import { homeJsonLd } from "@/lib/seo";
 import { clean } from "@/sanity/lib/clean";
 import { cachedFetch, getDynamicFetchOptions } from "@/sanity/lib/live";
 import { HOME_QUERY } from "@/sanity/lib/queries";
 import type { HOME_QUERY_RESULT } from "../../../sanity.types";
+
+// Titre et description : ceux des Réglages (layout.tsx)
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const options = await getDynamicFetchOptions();
@@ -26,6 +32,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <SiteHeader />
       <main id="accueil">
         {/* Hero puis Expertises : défilement horizontal */}

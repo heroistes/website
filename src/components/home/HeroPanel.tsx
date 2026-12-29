@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import RichText from "@/components/RichText";
 import { clean } from "@/sanity/lib/clean";
 import Constellation from "./Constellation";
@@ -13,6 +14,8 @@ const photo = "/images/hero-bg.webp";
 
 /** Lame 01 · Hero (maquette « Section1 -Header - Piste 1 Le héros dans la foule »). */
 export default function HeroPanel({ hero }: { hero: HeroData }) {
+  // Fond CSS : sans cet appel, le navigateur le découvre tard et sans priorité
+  preload(photo, { as: "image", fetchPriority: "high" });
 
   return (
     <section className={styles.hero} data-panel data-tone="dark" aria-labelledby="hero-title">

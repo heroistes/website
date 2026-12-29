@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type * as THREE from "three";
-import { liteGraphics, onIdle, softwareGL } from "@/lib/idle";
+import { liteGraphics, onNear, softwareGL } from "@/lib/idle";
 import { BLADE_LEFT, BLADE_RIGHT } from "@/components/Logo";
 
 // Fond de l'intro « Nos cas clients » (réf. labs.lusion.co/about, adapté) : le symbole Héroïstes en volume,
@@ -154,7 +154,7 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // three.js n'est chargé qu'une fois la page affichée et le navigateur au repos
+    // three.js n'est chargé qu'à l'approche de la section, le navigateur au repos
     let dispose: (() => void) | void;
     let dead = false;
     const setup = (THREE: typeof import("three")) => {
@@ -314,7 +314,7 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
         renderer.dispose();
       };
     };
-    const stop = onIdle(() => {
+    const stop = onNear(ref.current!, () => {
       if (softwareGL()) return; // sans carte graphique : on garde l'image fixe
       import("three").then((THREE) => {
         if (!dead) dispose = setup(THREE);

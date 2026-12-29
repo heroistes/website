@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import RichText from "@/components/RichText";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import CaseEffects from "@/components/case/CaseEffects";
 import { caseHref, projectFromSanity } from "@/content/cases";
 import { expertiseDocId, expertiseHref, expertisePages, getExpertise } from "@/content/expertises";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { fr } from "@/lib/typography";
 import { clean } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
@@ -22,6 +24,7 @@ export async function expertiseMetadata(slug: string): Promise<Metadata> {
   const images = url ? [{ url, width: 1200, height: 630, alt: name }] : undefined;
   return {
     ...seo,
+    alternates: { canonical: expertiseHref(slug) },
     openGraph: { ...seo, siteName: "Héroïstes", locale: "fr_FR", type: "website", ...(images && { images }) },
     twitter: { card: "summary_large_image", ...seo, ...(images && { images }) },
   };
@@ -42,6 +45,8 @@ export default async function ExpertisePage({ slug }: { slug: string }) {
 
   return (
     <>
+      <JsonLd data={serviceJsonLd({ name: clean(e.name), description: clean(c?.seo?.description) || undefined, path: expertiseHref(slug) })} />
+      <JsonLd data={breadcrumbJsonLd([clean(e.name), expertiseHref(slug)])} />
       <SiteHeader anchorBase="/" current="expertises" />
       <main className={styles.page} data-case-dark data-reveal>
         <CaseEffects />

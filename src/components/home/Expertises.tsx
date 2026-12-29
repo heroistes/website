@@ -42,7 +42,7 @@ function Card({ item, num, i }: { item: ExpertiseCardData; num: number; i: numbe
 /** Fond fixe derrière la piste. */
 export function ExpertisesBackground() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/images/expertises-bg-new.webp" alt="" className={styles.bgImg} />;
+  return <img src="/images/expertises-bg-new.webp" alt="" className={styles.bgImg} loading="lazy" />;
 }
 
 /**

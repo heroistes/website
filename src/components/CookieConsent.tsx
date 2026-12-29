@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CONSENT_CHANGE, CONSENT_OPEN, GA_ID, clearAnalyticsCookies, parseConsent, saveConsent } from "@/lib/consent";
+import { CONSENT_CHANGE, CONSENT_OPEN, GA_ID, clearAnalyticsCookies, hideIfChosen, parseConsent, saveConsent } from "@/lib/consent";
 import styles from "./CookieConsent.module.css";
 
 const subscribe = (cb: () => void) => {
   window.addEventListener(CONSENT_CHANGE, cb);
   return () => window.removeEventListener(CONSENT_CHANGE, cb);
 };
-/** "serveur" (pas encore connu), "aucun" (à demander), "oui" ou "non" */
+/** "serveur" (pas encore connu : bandeau déjà dans le HTML, affiché sans attendre le JavaScript), "aucun" (à demander), "oui" ou "non" */
 const read = () => {
   const c = parseConsent(document.cookie);
   return c ? (c.audience ? "oui" : "non") : "aucun";
@@ -62,7 +62,7 @@ export default function CookieConsent({ policyHref }: { policyHref?: string }) {
     if (reopened) panel.current?.focus();
   }, [reopened]);
 
-  const visible = choice === "aucun" || (reopened && choice !== "serveur");
+  const visible = choice === "serveur" || choice === "aucun" || reopened;
   if (!visible) return null;
 
   const close = () => {
@@ -77,75 +77,79 @@ export default function CookieConsent({ policyHref }: { policyHref?: string }) {
   };
 
   return (
-    <section
-      ref={panel}
-      className={styles.panel}
-      tabIndex={-1}
-      aria-labelledby="cookies-title"
-      data-lenis-prevent
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && choice !== "aucun") close(); // sans choix fait, le bandeau reste
-      }}
-    >
-      <h2 id="cookies-title" className={styles.title}>
-        Vos cookies, votre choix
-      </h2>
-      <p className={styles.text}>
-        Avec votre accord, nous pouvons mesurer la fréquentation du site pour l’améliorer. Aucun cookie publicitaire. Vous pouvez changer d’avis à
-        tout moment avec « Gérer les cookies », en bas de page.
-        {policyHref && (
-          <>
-            {" "}
-            <a href={policyHref}>Politique de confidentialité</a>
-          </>
-        )}
-      </p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          decide(new FormData(e.currentTarget).has("audience"));
+    <>
+      {choice === "serveur" && <script dangerouslySetInnerHTML={{ __html: hideIfChosen() }} />}
+      <section
+        ref={panel}
+        className={`${styles.panel} ${choice === "serveur" ? styles.pending : ""}`}
+        data-nosnippet=""
+        tabIndex={-1}
+        aria-labelledby="cookies-title"
+        data-lenis-prevent
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && choice !== "aucun") close(); // sans choix fait, le bandeau reste
         }}
       >
-        {details && (
-          <div className={styles.options}>
-            <label className={styles.option}>
-              <input type="checkbox" checked disabled />
-              <span>
-                <strong>Nécessaires</strong> (toujours actifs)
-                <small>Sécurité du formulaire contre les robots et mémorisation de votre choix.</small>
-              </span>
-            </label>
-            <label className={styles.option}>
-              <input type="checkbox" name="audience" defaultChecked={choice === "oui"} />
-              <span>
-                <strong>Mesure d’audience</strong>
-                <small>
-                  {GA_ID
-                    ? "Google Analytics : pages vues et provenance des visites."
-                    : "Aucun outil n’est actif aujourd’hui. S’il y en a un, nous vous redemanderons votre accord."}
-                </small>
-              </span>
-            </label>
-          </div>
-        )}
-        <div className={styles.actions}>
-          <button type="button" className="btn btn-primary" onClick={() => decide(false)}>
-            Tout refuser
-          </button>
-          <button type="button" className="btn btn-primary" onClick={() => decide(true)}>
-            Tout accepter
-          </button>
-          {details ? (
-            <button key="save" type="submit" className="btn btn-light">
-              Enregistrer mes choix
-            </button>
-          ) : (
-            <button key="more" type="button" className="btn btn-light" onClick={() => setDetails(true)}>
-              Personnaliser
-            </button>
+        <h2 id="cookies-title" className={styles.title}>
+          Vos cookies, votre choix
+        </h2>
+        <p className={styles.text}>
+          Avec votre accord, nous pouvons mesurer la fréquentation du site pour l’améliorer. Aucun cookie publicitaire. Vous pouvez changer d’avis à
+          tout moment avec « Gérer les cookies », en bas de page.
+          {policyHref && (
+            <>
+              {" "}
+              <a href={policyHref}>Politique de confidentialité</a>
+            </>
           )}
-        </div>
-      </form>
-    </section>
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            decide(new FormData(e.currentTarget).has("audience"));
+          }}
+        >
+          {details && (
+            <div className={styles.options}>
+              <label className={styles.option}>
+                <input type="checkbox" checked disabled />
+                <span>
+                  <strong>Nécessaires</strong> (toujours actifs)
+                  <small>Sécurité du formulaire contre les robots et mémorisation de votre choix.</small>
+                </span>
+              </label>
+              <label className={styles.option}>
+                <input type="checkbox" name="audience" defaultChecked={choice === "oui"} />
+                <span>
+                  <strong>Mesure d’audience</strong>
+                  <small>
+                    {GA_ID
+                      ? "Google Analytics : pages vues et provenance des visites."
+                      : "Aucun outil n’est actif aujourd’hui. S’il y en a un, nous vous redemanderons votre accord."}
+                  </small>
+                </span>
+              </label>
+            </div>
+          )}
+          <div className={styles.actions}>
+            <button type="button" className="btn btn-primary" onClick={() => decide(false)}>
+              Tout refuser
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => decide(true)}>
+              Tout accepter
+            </button>
+            {details ? (
+              <button key="save" type="submit" className="btn btn-light">
+                Enregistrer mes choix
+              </button>
+            ) : (
+              <button key="more" type="button" className="btn btn-light" onClick={() => setDetails(true)}>
+                Personnaliser
+              </button>
+            )}
+          </div>
+        </form>
+      </section>
+    </>
   );
 }

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import CaseEffects from "@/components/case/CaseEffects";
 import type { LegalContent } from "@/content/legal";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { fr } from "@/lib/typography";
 import styles from "./Legal.module.css";
 
-export function legalMetadata({ metaTitle: title, description }: LegalContent): Metadata {
-  return { title, description, openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website" } };
+export function legalMetadata({ metaTitle: title, description, href }: LegalContent): Metadata {
+  return { title, description, alternates: { canonical: href }, openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website" } };
 }
 
 /** Texte avec liens [libellé](adresse) ; les sites tiers s'ouvrent dans un nouvel onglet. */
@@ -27,6 +29,7 @@ function Text({ children }: { children: string }) {
 export default function LegalPage({ content }: { content: LegalContent }) {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([content.title, content.href])} />
       <SiteHeader anchorBase="/" />
       <main className={styles.page} data-case-dark>
         <CaseEffects />

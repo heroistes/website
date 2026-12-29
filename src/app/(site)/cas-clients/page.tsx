@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import CaseEffects from "@/components/case/CaseEffects";
 import CaseListing from "@/components/listing/CaseListing";
 import ListingHero from "@/components/listing/ListingHero";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import { clean } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import { getCasesPage } from "@/sanity/lib/pages";
@@ -17,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
+    alternates: { canonical: "/cas-clients" },
     openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -27,6 +30,7 @@ export default async function CasesPage() {
   const { page, projects } = await getCasesPage();
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(["Cas clients", "/cas-clients"])} />
       <SiteHeader anchorBase="/" current="casClients" />
       <main>
         <CaseEffects />

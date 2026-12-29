@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONSENT_COOKIE, parseConsent, serializeConsent } from "@/lib/consent";
+import { CONSENT_COOKIE, hideIfChosen, parseConsent, serializeConsent } from "@/lib/consent";
 
 describe("consentement aux cookies", () => {
   it("sans choix ou choix illisible : à demander", () => {
@@ -13,5 +13,16 @@ describe("consentement aux cookies", () => {
   });
   it("un accord donné avant la mise en service de Google Analytics ne vaut pas pour lui", () => {
     expect(parseConsent(`${CONSENT_COOKIE}=${serializeConsent({ audience: true }, "")}`, "G-1")).toBeNull();
+  });
+  it("le script du HTML masque le bandeau dans les mêmes cas que parseConsent", () => {
+    const hidden = (cookie: string, gaId: string) => {
+      const dataset: Record<string, string> = {};
+      new Function("document", hideIfChosen(gaId))({ cookie, documentElement: { dataset } });
+      return "consent" in dataset;
+    };
+    for (const gaId of ["", "G-1"])
+      for (const value of ["aucun.oui", "aucun.non", "ga4.oui", "ga4.non", "ga4.x", "ga4.ouix", "xx", ""])
+        for (const cookie of [`${CONSENT_COOKIE}=${value}`, `a=1; ${CONSENT_COOKIE}=${value}; b=2`, `autre_${CONSENT_COOKIE}=${value}`])
+          expect(hidden(cookie, gaId), `${gaId} ${cookie}`).toBe(parseConsent(cookie, gaId) !== null);
   });
 });

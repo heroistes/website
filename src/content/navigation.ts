@@ -34,7 +34,7 @@ export const navigation: NavItem[] = [
       // Masquée en attendant le retour de l'activité : { label: "Cybersécurité", href: "/cybersecurite/" },
     ],
   },
-  { key: "casClients", label: "Cas clients", href: "/cas-clients/" },
+  { key: "casClients", label: "Cas clients", href: "/cas-clients" },
   { key: "agence", label: "L’agence", href: "/agence" },
   { key: "contact", label: "Contact", href: "#contact" },
 ];

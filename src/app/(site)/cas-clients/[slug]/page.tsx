@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PortableBody from "@/components/PortableBody";
@@ -13,7 +14,8 @@ import CaseResults from "@/components/case/CaseResults";
 import CaseCta from "@/components/case/CaseCta";
 import CaseSections from "@/components/case/CaseSections";
 import { ctaFromSanity, heroFromSanity, introFromSanity, resultsFromSanity, sectionsFromSanity } from "@/components/case/fromSanity";
-import { getCaseLayout, getCaseNav } from "@/content/cases";
+import { caseHref, getCaseLayout, getCaseNav } from "@/content/cases";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import styles from "@/components/case/Case.module.css";
 import { client } from "@/sanity/lib/client";
 import { clean } from "@/sanity/lib/clean";
@@ -55,6 +57,7 @@ export async function generateMetadata({ params }: PageProps<"/cas-clients/[slug
   return {
     title,
     description,
+    alternates: { canonical: caseHref(clean(c.slug) || slug) },
     openGraph: { title, description, type: "article", ...(images && { images }) },
     twitter: { card: "summary_large_image", title, description, ...(images && { images }) },
   };
@@ -92,6 +95,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/cas-clients/
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(["Cas clients", "/cas-clients"], [clean(c.clientName) || clean(c.title) || "Cas client", caseHref(key)])} />
       <SiteHeader anchorBase="/" />
       <main>
         <CaseEffects />

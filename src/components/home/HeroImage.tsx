@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type * as THREE from "three";
 import { liteGraphics, onIdle, softwareGL } from "@/lib/idle";
 
 // Effet au survol inspiré de philos.site : autour du curseur, la photo s'éclaire,
@@ -9,15 +8,19 @@ import { liteGraphics, onIdle, softwareGL } from "@/lib/idle";
 // « La foule qui file » : avec un masque (blanc = l'héroïne), la foule autour glisse et s'étire
 // vers la droite en continu, l'héroïne reste nette.
 
+// WebGL direct, sans three.js : un seul rectangle plein cadre n'a pas besoin de la bibliothèque (180 Ko).
+
 const vertexShader = /* glsl */ `
+  attribute vec2 position;
   varying vec2 vUv;
   void main() {
-    vUv = uv;
-    gl_Position = vec4(position.xy, 0.0, 1.0);
+    vUv = position * 0.5 + 0.5;
+    gl_Position = vec4(position, 0.0, 1.0);
   }
 `;
 
 const fragmentShader = /* glsl */ `
+  precision highp float;
   uniform sampler2D uMap;
   uniform sampler2D uMask;
   uniform float uFlow;
@@ -108,82 +111,104 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
+const UNIFORMS = ["uMap", "uMask", "uFlow", "uImageRes", "uPlaneRes", "uMouse", "uTime", "uHover", "uSpeed"] as const;
+
+/** Programme et rectangle plein cadre ; null si le navigateur ne peut pas le compiler. */
+function createProgram(gl: WebGLRenderingContext) {
+  const program = gl.createProgram()!;
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, vertexShader],
+    [gl.FRAGMENT_SHADER, fragmentShader],
+  ] as const) {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, "position");
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+  const u = Object.fromEntries(UNIFORMS.map((n) => [n, gl.getUniformLocation(program, n)])) as Record<
+    (typeof UNIFORMS)[number],
+    WebGLUniformLocation | null
+  >;
+  return u;
+}
+
+/** Charge une image dans l'unité de texture `unit`. */
+function loadTexture(gl: WebGLRenderingContext, src: string, unit: number, onLoad: (img: HTMLImageElement) => void) {
+  const img = new Image();
+  img.onload = () => {
+    if (gl.isContextLost()) return;
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    onLoad(img);
+  };
+  img.src = src;
+  return () => (img.onload = null);
+}
+
 /** Photo de fond du hero en WebGL, réactive au survol. Le fond CSS reste en dessous en secours. */
 export default function HeroImage({ src, maskSrc, className }: { src: string; maskSrc?: string; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // three.js n'est chargé qu'une fois la page affichée et le navigateur au repos
     let dispose: (() => void) | void;
-    let dead = false;
-    const setup = (THREE: typeof import("three")) => {
+    const setup = () => {
       const canvas = canvasRef.current!;
       const host = canvas.parentElement!;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-      let renderer: THREE.WebGLRenderer;
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, failIfMajorPerformanceCaveat: true });
-      } catch {
-        return; // pas de WebGL, ou WebGL sans carte graphique (lent) : on garde le fond CSS
-      }
+      const gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, failIfMajorPerformanceCaveat: true });
+      const u = gl && createProgram(gl);
+      if (!gl || !u) return; // pas de WebGL, ou WebGL sans carte graphique (lent) : on garde le fond CSS
       const lite = liteGraphics();
-      renderer.setPixelRatio(lite ? 1 : Math.min(window.devicePixelRatio, 1.5));
+      const dpr = lite ? 1 : Math.min(window.devicePixelRatio, 1.5);
+      gl.uniform1i(u.uMap, 0);
+      gl.uniform1i(u.uMask, 1);
 
-      const uniforms = {
-        uMap: { value: null as THREE.Texture | null },
-        uMask: { value: null as THREE.Texture | null },
-        uFlow: { value: 0 },
-        uImageRes: { value: new THREE.Vector2(1920, 1080) },
-        uPlaneRes: { value: new THREE.Vector2(1, 1) },
-        uMouse: { value: new THREE.Vector2(0.75, 0.5) },
-        uTime: { value: 0 },
-        uHover: { value: 0 },
-        uSpeed: { value: 0 },
-      };
-      const scene = new THREE.Scene();
-      const camera = new THREE.Camera();
-      const geometry = new THREE.PlaneGeometry(2, 2);
-      const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms });
-      scene.add(new THREE.Mesh(geometry, material));
-
-      let texture: THREE.Texture | null = null;
-      new THREE.TextureLoader().load(src, (t) => {
-        t.colorSpace = THREE.NoColorSpace;
-        t.minFilter = THREE.LinearFilter;
-        texture = t;
-        uniforms.uMap.value = t;
-        uniforms.uImageRes.value.set(t.image.width, t.image.height);
+      let ready = false;
+      let masked = false;
+      const stopImage = loadTexture(gl, src, 0, (img) => {
+        gl.uniform2f(u.uImageRes, img.naturalWidth, img.naturalHeight);
+        ready = true;
         canvas.style.opacity = "1";
       });
-
-      let mask: THREE.Texture | null = null;
-      if (maskSrc) {
-        new THREE.TextureLoader().load(maskSrc, (t) => {
-          t.colorSpace = THREE.NoColorSpace;
-          t.minFilter = THREE.LinearFilter;
-          mask = t;
-          uniforms.uMask.value = t;
-        });
-      }
+      const stopMask = maskSrc ? loadTexture(gl, maskSrc, 1, () => (masked = true)) : undefined;
 
       const resize = () => {
         const { width, height } = canvas.getBoundingClientRect();
-        renderer.setSize(width, height, false);
-        uniforms.uPlaneRes.value.set(width, height);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(u.uPlaneRes, width, height);
       };
       resize();
       const ro = new ResizeObserver(resize);
       ro.observe(canvas);
 
       // Souris (repère UV : origine en bas à gauche), lissée dans la boucle
-      const target = new THREE.Vector2(0.75, 0.5);
+      const target = { x: 0.75, y: 0.5 };
+      const mouse = { ...target };
       let inside = false;
       let speed = 0;
       let last = { x: 0, y: 0 };
       const onMove = (e: PointerEvent) => {
         const r = canvas.getBoundingClientRect();
-        target.set((e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height);
+        target.x = (e.clientX - r.left) / r.width;
+        target.y = 1 - (e.clientY - r.top) / r.height;
         speed += Math.hypot(e.clientX - last.x, e.clientY - last.y) / r.width;
         last = { x: e.clientX, y: e.clientY };
         inside = true;
@@ -199,49 +224,56 @@ export default function HeroImage({ src, maskSrc, className }: { src: string; ma
       const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
       io.observe(host);
 
-      const clock = new THREE.Clock();
       let raf = 0;
+      let before = performance.now();
       let acc = 0;
+      let time = 0;
+      let flow = 0;
+      let hover = 0;
+      let smoothSpeed = 0;
       const loop = () => {
         raf = requestAnimationFrame(loop);
-        acc += clock.getDelta();
+        const now = performance.now();
+        acc += (now - before) / 1000;
+        before = now;
         // Écrans allégés : 30 images/s
-        if (!visible || !texture || (lite && acc < 0.03)) return;
+        if (!visible || !ready || (lite && acc < 0.03)) return;
         const dt = Math.min(acc, 0.05);
         acc = 0;
         const k = 1 - Math.exp(-dt * 7);
-        uniforms.uTime.value += dt;
-        uniforms.uMouse.value.lerp(target, k);
+        time += dt;
+        mouse.x += (target.x - mouse.x) * k;
+        mouse.y += (target.y - mouse.y) * k;
         // La foule se met en mouvement en douceur une fois le masque chargé
-        uniforms.uFlow.value += ((mask ? 1 : 0) - uniforms.uFlow.value) * (1 - Math.exp(-dt * 0.8));
-        uniforms.uHover.value += ((inside ? 1 : 0) - uniforms.uHover.value) * (1 - Math.exp(-dt * 4));
+        flow += ((masked ? 1 : 0) - flow) * (1 - Math.exp(-dt * 0.8));
+        hover += ((inside ? 1 : 0) - hover) * (1 - Math.exp(-dt * 4));
         speed *= Math.exp(-dt * 3);
-        uniforms.uSpeed.value += (Math.min(speed, 1) - uniforms.uSpeed.value) * k;
-        renderer.render(scene, camera);
+        smoothSpeed += (Math.min(speed, 1) - smoothSpeed) * k;
+        gl.uniform1f(u.uTime, time);
+        gl.uniform2f(u.uMouse, mouse.x, mouse.y);
+        gl.uniform1f(u.uFlow, flow);
+        gl.uniform1f(u.uHover, hover);
+        gl.uniform1f(u.uSpeed, smoothSpeed);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
       loop();
 
+      // Le contexte reste attaché au canvas (React peut remonter le composant dessus) : le navigateur le libère avec lui
       return () => {
         cancelAnimationFrame(raf);
+        stopImage();
+        stopMask?.();
         io.disconnect();
         ro.disconnect();
         host.removeEventListener("pointermove", onMove);
         host.removeEventListener("pointerleave", onLeave);
-        texture?.dispose();
-        mask?.dispose();
-        geometry.dispose();
-        material.dispose();
-        renderer.dispose();
       };
     };
+    // Une fois la page affichée et le navigateur au repos ; sans carte graphique, on garde l'image fixe
     const stop = onIdle(() => {
-      if (softwareGL()) return; // sans carte graphique : on garde l'image fixe
-      import("three").then((THREE) => {
-        if (!dead) dispose = setup(THREE);
-      });
+      if (!softwareGL()) dispose = setup();
     });
     return () => {
-      dead = true;
       stop();
       dispose?.();
     };

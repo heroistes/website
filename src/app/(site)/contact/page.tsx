@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 import SiteFooter from "@/components/SiteFooter";
 import { isMaintenanceOn } from "@/lib/maintenance";
 import styles from "./contact.module.css";
@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 
 /**
  * Page Contact du mode maintenance : la section contact du site (formulaire compris), seule,
- * sans header ni lien de navigation. N'existe que si MAINTENANCE_MODE=on (voir src/proxy.ts).
+ * sans header ni lien de navigation. Hors maintenance, l'adresse mène au
+ * formulaire de l'accueil (voir src/proxy.ts).
  */
 export default function ContactPage() {
-  if (!isMaintenanceOn()) notFound();
+  if (!isMaintenanceOn()) redirect("/#contact");
   return (
     <main className={styles.page}>
       <SiteFooter lead={[]} staticTone="light" flat hideTitle />

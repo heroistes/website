@@ -1,0 +1,594 @@
+[
+ {
+  "_createdAt": "2026-11-12T18:47:10Z",
+  "_id": "caseStudy-beauchamp",
+  "_rev": "46Z4ReDcKyY75OaMDngGqY",
+  "_system": {
+   "base": {
+    "id": "caseStudy-beauchamp",
+    "rev": "kB5VerYuGmkSwn4LUkAQh5"
+   }
+  },
+  "_type": "caseStudy",
+  "_updatedAt": "2026-12-10T17:28:36Z",
+  "background": {
+   "_type": "imageWithAlt",
+   "alt": "Atelier de découpe industrielle avec machines et pièces en mousse, photo en noir et blanc assombrie",
+   "asset": {
+    "_ref": "image-5e93e1cb8d2dfecee7818dbd1e1e44ac8bceb4bf-1920x883-png",
+    "_type": "reference"
+   }
+  },
+  "cardImage": {
+   "_type": "imageWithAlt",
+   "alt": "Beauchamp, Industrie et sous-traitance industrielle",
+   "asset": {
+    "_ref": "image-cad21e99c459a2964513b451dd6c416756d9d615-780x500-jpg",
+    "_type": "reference"
+   }
+  },
+  "cardSubtitle": "Transformer l’expertise industrielle en opportunités commerciales",
+  "challenge": {
+   "lead": "Faire du digital un canal d’acquisition stratégique",
+   "text": "Notre mission consiste à relier les enjeux de communication du groupe à ses objectifs commerciaux.\nNous coordonnons la maintenance et l’évolution des sites, les campagnes de référencement payant et la production de films promotionnels autour d’une même priorité : **générer des demandes pertinentes pour les équipes commerciales.**",
+   "title": "Notre défi"
+  },
+  "chapters": [
+   {
+    "_key": "chapitre-1",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-1-bloc-1",
+      "_type": "caseBlock",
+      "text": "Les professionnels peuvent rechercher une matière précise ou partir d’un besoin : filtrer, isoler, protéger, assurer l’étanchéité ou caler un produit.\nNous structurons les campagnes Search autour de ces deux portes d’entrée. Les campagnes par matière valorisent les matériaux travaillés par Beauchamp ; les campagnes par solution mettent en avant leurs applications.\n**Cette organisation permet d’adapter les annonces à l’intention de recherche et d’orienter les prospects vers l’offre correspondante.**",
+      "title": [
+       "Deux approches complémentaires pour",
+       "répondre aux recherches des",
+       "prospects"
+      ]
+     },
+     {
+      "_key": "chapitre-1-bloc-2",
+      "_type": "caseBlock",
+      "text": "Tout au long de l’année, Héroïstes pilote les campagnes et échange avec le service commercial sur la pertinence des leads reçus.\nCes retours alimentent les optimisations et le suivi du retour sur investissement, pour rapprocher les décisions médias de la réalité des demandes et de leur potentiel commercial.\n\n**La qualité des contacts guide le pilotage, aux côtés du volume généré.**",
+      "title": [
+       "Un pilotage continu avec les équipes",
+       "commerciales"
+      ]
+     }
+    ],
+    "image": {
+     "_type": "imageWithAlt",
+     "alt": "Technicien réglant une table de découpe numérique, photo en noir et blanc",
+     "asset": {
+      "_ref": "image-22d6a7a756d93acf1854246e3e1f6bcebf38cbe7-630x476-png",
+      "_type": "reference"
+     }
+    },
+    "imageSide": "right",
+    "textWidth": 620,
+    "title": [
+     "Capter la demande",
+     "par les matières et les",
+     "solutions"
+    ]
+   },
+   {
+    "_key": "chapitre-2",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-2-bloc-1",
+      "_type": "caseBlock",
+      "text": "Les sites constituent le socle du dispositif d’acquisition : ils présentent les expertises et permettent aux prospects d’engager une prise de contact.\nHéroïstes assure leur maintenance et leurs évolutions, notamment les mises à jour des CMS et les sauvegardes.\n**Cet accompagnement continu permet aux outils digitaux de suivre les besoins de communication du groupe et de soutenir ses campagnes toute l’année.**",
+      "title": [
+       "Entretenir et faire évoluer",
+       "les sites du groupe"
+      ]
+     },
+     {
+      "_key": "chapitre-2-bloc-2",
+      "_type": "caseBlock",
+      "text": "Nous réalisons des films promotionnels pour donner à voir le savoir-faire et les capacités de Beauchamp.\nUtilisés sur les salons et sur le web, ces contenus soutiennent les prises de parole de la marque et offrent aux équipes des supports concrets pour présenter l’entreprise.\nIls prolongent la visibilité du groupe entre les événements professionnels et les points de contact digitaux.",
+      "title": [
+       "Montrer l’expertise sur les salons",
+       "et sur le web"
+      ]
+     }
+    ],
+    "image": {
+     "_type": "imageWithAlt",
+     "alt": "Tête de découpe au-dessus d’une plaque de mousse, un joint découpé au premier plan, photo en noir et blanc",
+     "asset": {
+      "_ref": "image-4de393e777270d0dec01474ded4293be7d4de08f-663x476-png",
+      "_type": "reference"
+     }
+    },
+    "imageSide": "left",
+    "textWidth": 580
+   },
+   {
+    "_key": "chapitre-3",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-3-bloc-1",
+      "_type": "caseBlock",
+      "text": "**Le dispositif d’acquisition génère plus de 70 leads mensuels, avec des campagnes organisées autour des matières et des solutions proposées par Beauchamp.**"
+     }
+    ],
+    "imageSide": "right",
+    "textWidth": 660,
+    "title": [
+     "Les résultats : plus de 70",
+     "leads par mois"
+    ]
+   }
+  ],
+  "clientName": "Beauchamp",
+  "cta": {
+   "_type": "caseCta",
+   "button": {
+    "href": "#contact",
+    "label": "Parlons de vos objectifs d’acquisition"
+   },
+   "subtitle": [
+    "Héroïstes vous aide à traduire vos savoir-faire en contenus, en parcours et en",
+    "campagnes capables de soutenir votre développement commercial."
+   ],
+   "title": [
+    "Votre **expertise** mérite de devenir",
+    "un levier d’acquisition"
+   ]
+  },
+  "detailHero": {
+   "background": {
+    "_type": "imageWithAlt",
+    "alt": "Atelier de découpe industrielle avec machines et pièces en mousse, photo en noir et blanc assombrie",
+    "asset": {
+     "_ref": "image-5e93e1cb8d2dfecee7818dbd1e1e44ac8bceb4bf-1920x883-png",
+     "_type": "reference"
+    }
+   },
+   "intro": "Héroïstes accompagne le groupe Beauchamp toute l’année pour valoriser son savoir-faire, faire évoluer ses outils digitaux et développer son acquisition. Un dispositif transverse, piloté en lien direct avec les équipes commerciales.",
+   "logo": {
+    "_type": "imageWithAlt",
+    "alt": "Beauchamp S.A",
+    "asset": {
+     "_ref": "image-58bec718a8b936cf5e25ad18951c4e1ab4b1a309-339x79-png",
+     "_type": "reference"
+    }
+   },
+   "subtitle": [
+    "Transformer l’expertise industrielle",
+    "en opportunités commerciales"
+   ]
+  },
+  "detailIntro": {
+   "image": {
+    "_type": "imageWithAlt",
+    "alt": "Presse industrielle dans un atelier, photo en noir et blanc",
+    "asset": {
+     "_ref": "image-4110749e520a3e0fec2833af8f620e1896eb715a-1325x476-png",
+     "_type": "reference"
+    }
+   },
+   "text": "Spécialiste de la découpe et de la transformation de matériaux souples, Beauchamp réalise des pièces sur mesure pour des applications de filtration, d’étanchéité, d’isolation, de calage et d’emballage.\nL’enjeu : rendre cette expertise visible auprès des entreprises qui recherchent une matière, une application ou une réponse à une problématique industrielle précise.\nHéroïstes accompagne le groupe sur l’ensemble du parcours : présenter son offre, attirer les prospects et soutenir les échanges commerciaux.",
+   "title": [
+    "Un savoir-faire industriel à faire",
+    "connaître et à faire choisir"
+   ]
+  },
+  "figure": {
+   "suffix": "+",
+   "text": "leads par mois, avec des campagnes ciblées par matière",
+   "value": "70"
+  },
+  "highlights": [
+   "70+ leads par mois",
+   "Campagnes ciblées par matière et par solution",
+   "Accompagnement digital toute l’année"
+  ],
+  "homeImage": {
+   "_type": "imageWithAlt",
+   "alt": "Beauchamp",
+   "asset": {
+    "_ref": "image-64058760a1d28864df8a6cce721f3b14c4eb137b-1325x476-jpg",
+    "_type": "reference"
+   }
+  },
+  "homeLogo": {
+   "_type": "imageWithAlt",
+   "alt": "Beauchamp",
+   "asset": {
+    "_ref": "image-14451871fee9489f06e843db90314e7ef84e2d77-339x79-png",
+    "_type": "reference"
+   }
+  },
+  "image": {
+   "_type": "imageWithAlt",
+   "alt": "Presse industrielle dans un atelier, photo en noir et blanc",
+   "asset": {
+    "_ref": "image-4110749e520a3e0fec2833af8f620e1896eb715a-1325x476-png",
+    "_type": "reference"
+   }
+  },
+  "language": "fr",
+  "logo": {
+   "_type": "imageWithAlt",
+   "alt": "Beauchamp S.A",
+   "asset": {
+    "_ref": "image-58bec718a8b936cf5e25ad18951c4e1ab4b1a309-339x79-png",
+    "_type": "reference"
+   }
+  },
+  "logoSize": 150,
+  "navImage": {
+   "_type": "imageWithAlt",
+   "alt": "Beauchamp",
+   "asset": {
+    "_ref": "image-2c7f40574be70106f481285a1540ad3817e1be19-280x386-png",
+    "_type": "reference"
+   }
+  },
+  "question": "comment transformer l’expertise industrielle en opportunités commerciales ?",
+  "results": {
+   "_type": "caseResults",
+   "stats": [
+    {
+     "_key": "stat1",
+     "_type": "caseStat",
+     "suffix": "+",
+     "text": "**leads**\npar mois",
+     "value": 70
+    },
+    {
+     "_key": "stat2",
+     "_type": "caseStat",
+     "text": "**réunions**\nde pilotage",
+     "value": 52
+    },
+    {
+     "_key": "stat3",
+     "_type": "caseStat",
+     "text": "**campagnes différentes**\nmatières / solutions / métiers",
+     "value": 12
+    }
+   ],
+   "summary": "Accompagnement transverse et annuel",
+   "title": [
+    "Les",
+    "résultats"
+   ]
+  },
+  "sector": "Industrie et sous-traitance industrielle",
+  "seo": {
+   "_type": "seo",
+   "title": "Beauchamp : comment transformer l’expertise industrielle en opportunités commerciales ?"
+  },
+  "slug": {
+   "_type": "slug",
+   "current": "beauchamp"
+  },
+  "soon": false,
+  "tag": "Acquisition · Industrie",
+  "tags": [
+   {
+    "_key": "tag1",
+    "_type": "caseTag",
+    "expertise": "acquisition",
+    "label": "Acquisition et performance"
+   },
+   {
+    "_key": "tag2",
+    "_type": "caseTag",
+    "expertise": "digital",
+    "label": "Digital Experience"
+   },
+   {
+    "_key": "tag3",
+    "_type": "caseTag",
+    "expertise": "branding",
+    "label": "Branding et Vidéos"
+   }
+  ],
+  "title": "Beauchamp S.A"
+ },
+ {
+  "_createdAt": "2026-10-29T18:02:33Z",
+  "_id": "caseStudy-praneo",
+  "_rev": "kB5VerYuGmkSwn4LUkAQh5",
+  "_type": "caseStudy",
+  "_updatedAt": "2026-12-10T15:26:16Z",
+  "background": {
+   "_type": "imageWithAlt",
+   "alt": "Fond de la page Pranéo",
+   "asset": {
+    "_ref": "image-e6a74172803c0f7da699f99434a927e319787cea-1920x1009-jpg",
+    "_type": "reference"
+   }
+  },
+  "body": [
+   {
+    "_key": "intro",
+    "_type": "block",
+    "children": [
+     {
+      "_key": "intro-s",
+      "_type": "span",
+      "marks": [],
+      "text": "Pranéo : comment lancer une offre avec des landing pages dédiées ?"
+     }
+    ],
+    "markDefs": [],
+    "style": "normal"
+   }
+  ],
+  "cardImage": {
+   "_type": "imageWithAlt",
+   "alt": "Pranéo, Plateforme SaaS B2B et B2C",
+   "asset": {
+    "_ref": "image-7808f00b86b88ff1f4abf4c493ea64556eac982b-780x500-jpg",
+    "_type": "reference"
+   }
+  },
+  "cardSubtitle": "Orchestrer un lancement à double enjeu, professionnels et particuliers",
+  "challenge": {
+   "lead": "Activer les deux côtés du marché dans le bon ordre",
+   "text": "La priorité était de recruter des professionnels pour enrichir l’annuaire et leur faire découvrir la solution de gestion Pranéo. Cette première étape devait ensuite soutenir l’acquisition de particuliers et le développement des prises de rendez-vous.\n\nNous avons articulé la stratégie autour de cette progression : **consolider et marketer l’offre, attirer la demande et mesurer les conversions à chaque étape.**",
+   "title": "Notre défi"
+  },
+  "chapters": [
+   {
+    "_key": "chapitre-1",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-1-bloc-1",
+      "_type": "caseBlock",
+      "text": "**Héroïstes a construit une stratégie SEO couvrant les environnements professionnels et particuliers.**\nL’objectif : répondre aux recherches propres à chaque public, des besoins de gestion des praticiens à la découverte des spécialités du bien-être.\n\nNous avons accompagné les développements techniques pour faciliter l’exploration et l’indexation des sites par les moteurs de recherche, tout en travaillant la clarté et la structuration des contenus pour leur compréhension par les assistants IA.",
+      "title": [
+       "Une stratégie SEO pour",
+       "deux parcours de recherche"
+      ]
+     },
+     {
+      "_key": "chapitre-1-bloc-2",
+      "_type": "caseBlock",
+      "text": "**Plus de 30 contenus ont été déployés dès la sortie du site** : pages métiers, présentation des spécialités et contenus approfondis adaptés aux deux publics.\nUne production mensuelle prolonge ce travail pour élargir la couverture des recherches et soutenir l’acquisition naturelle de prospects.",
+      "title": [
+       "Des contenus qui expliquent l’offre",
+       "et accompagnent la décision"
+      ]
+     }
+    ],
+    "image": {
+     "_type": "imageWithAlt",
+     "alt": "Jeune femme en pull écrivant dans un carnet près d’une fenêtre, photo en noir et blanc",
+     "asset": {
+      "_ref": "image-e926df0ec7274ea714a0d90eebdd5a006d4108dc-630x476-png",
+      "_type": "reference"
+     }
+    },
+    "imageSide": "right",
+    "title": [
+     "Installer les fondations",
+     "d’une visibilité durable"
+    ]
+   },
+   {
+    "_key": "chapitre-2",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-2-bloc-1",
+      "_type": "caseBlock",
+      "text": "Nous avons conçu et déployé des **campagnes Meta et Search** pour générer des contacts et des inscriptions.\nQuatre landing pages ont été créées pour les principales spécialités ciblées, afin de relier chaque campagne à un message adapté au métier du praticien et à ses besoins.",
+      "title": [
+       "Des campagnes reliées à",
+       "des pages dédiées"
+      ]
+     },
+     {
+      "_key": "chapitre-2-bloc-2",
+      "_type": "caseBlock",
+      "text": "La stratégie réseaux sociaux associait plan média, publications croisées et sponsorisation. Des créations dédiées ont été livrées chaque trimestre pour alimenter les prises de parole et les campagnes.\nLes visuels, messages et campagnes ont fait l’objet de tests A/B pour identifier les approches les plus efficaces et ajuster les investissements.",
+      "title": [
+       "Un dispositif créatif et média dans",
+       "la durée"
+      ]
+     }
+    ],
+    "image": {
+     "_type": "imageWithAlt",
+     "alt": "Visuel de campagne Pranéo « 14 jours d’essai » : une praticienne souriante tient une tablette, entourée des fonctionnalités de la solution",
+     "asset": {
+      "_ref": "image-455ab3e790d5962c16485c2af7f7ef4f62fef611-663x476-png",
+      "_type": "reference"
+     }
+    },
+    "imageSide": "left",
+    "title": [
+     "Déployer une acquisition",
+     "ciblée auprès des praticiens"
+    ]
+   },
+   {
+    "_key": "chapitre-3",
+    "_type": "caseChapter",
+    "blocks": [
+     {
+      "_key": "chapitre-3-bloc-1",
+      "_type": "caseBlock",
+      "text": "**Héroïstes a déployé le suivi des conversions sur les deux environnements et créé des tableaux de bord dédiés au pilotage de l’activité.**\n**Ce dispositif permet de suivre les parcours, de comparer les sources d’acquisition et d’orienter les optimisations à partir des actions réalisées sur la plateforme.**"
+     }
+    ],
+    "imageSide": "right",
+    "title": [
+     "Relier les actions",
+     "marketing aux",
+     "conversions"
+    ]
+   }
+  ],
+  "clientName": "Pranéo",
+  "cta": {
+   "_type": "caseCta",
+   "button": {
+    "href": "#contact",
+    "label": "Parlons de votre lancement"
+   },
+   "subtitle": [
+    "Positionnement, visibilité, acquisition et mesure :",
+    "Héroïstes vous aide à articuler ces leviers autour de vos priorités business"
+   ],
+   "text": "Un échange est nécessaire pour identifier vos publics prioritaires et les premières étapes de votre acquisition.",
+   "title": [
+    "Vous **lancez une offre** qui doit",
+    "convaincre plusieurs publics ?"
+   ]
+  },
+  "detailHero": {
+   "background": {
+    "_type": "imageWithAlt",
+    "alt": "Praticienne du bien-être debout près d’une patiente allongée pendant une séance, photo en noir et blanc assombrie",
+    "asset": {
+     "_ref": "image-b1f0c80928a65eab9241132a119456a09806e1ef-1920x883-png",
+     "_type": "reference"
+    }
+   },
+   "highlights": [
+    "30+ contenus publiés au lancement",
+    "Plus de 10 leads par jour",
+    "100 inscriptions par mois"
+   ],
+   "intro": "Comment installer une nouvelle plateforme du bien-être sur son marché, recruter ses premiers praticiens et préparer l’acquisition de particuliers ? Pranéo a confié à Héroïstes une mission transverse : structurer sa visibilité, déployer son acquisition et donner à ses équipes les moyens de piloter leur croissance.",
+   "subtitle": [
+    "Orchestrer un lancement à double",
+    "enjeu, professionnels et particuliers"
+   ]
+  },
+  "detailIntro": {
+   "image": {
+    "_type": "imageWithAlt",
+    "alt": "Femme allongée, les yeux fermés, recevant un soin d’acupuncture sur le front, photo en noir et blanc",
+    "asset": {
+     "_ref": "image-e531b85497cef389c77c932146038558bd4fc628-1325x476-png",
+     "_type": "reference"
+    }
+   },
+   "text": "Pranéo associe deux offres complémentaires. Pour les particuliers, un annuaire facilite la recherche de praticiens du bien-être et la réservation de consultations. Pour les professionnels, une solution SaaS réunit les outils nécessaires à leur activité : agenda, rendez-vous, messagerie, visioconférence et suivi client.\nLe lancement devait donc répondre à deux besoins : convaincre les praticiens de rejoindre la plateforme et donner aux particuliers une raison de l’utiliser.",
+   "title": [
+    "Une plateforme,",
+    "deux publics à convaincre"
+   ]
+  },
+  "figure": {
+   "suffix": "+",
+   "text": "leads générés par jour grâce aux campagnes d’acquisition",
+   "value": "10"
+  },
+  "highlights": [
+   "Stratégie de lancement",
+   "Landing pages et SEO",
+   "Campagnes Google et Meta",
+   "Tracking et séquences e-mail"
+  ],
+  "image": {
+   "_type": "imageWithAlt",
+   "alt": "Soin bien-être : une praticienne auprès d’une cliente allongée",
+   "asset": {
+    "_ref": "image-e5d1aac604ebed1ad9925f845a462b6247f2762d-1325x476-jpg",
+    "_type": "reference"
+   }
+  },
+  "language": "fr",
+  "logo": {
+   "_type": "imageWithAlt",
+   "alt": "Logo Pranéo",
+   "asset": {
+    "_ref": "image-3558671fc7ed9d6ccf1d2b1f1edc649edcfbdde2-126x126-png",
+    "_type": "reference"
+   }
+  },
+  "logoSize": 122,
+  "navImage": {
+   "_type": "imageWithAlt",
+   "alt": "Pranéo",
+   "asset": {
+    "_ref": "image-1a5dda2259120b9749616968bc77e30e28692672-280x386-png",
+    "_type": "reference"
+   }
+  },
+  "question": "comment lancer une offre avec des landing pages dédiées ?",
+  "results": {
+   "_type": "caseResults",
+   "stats": [
+    {
+     "_key": "stat1",
+     "_type": "caseStat",
+     "suffix": "+",
+     "text": "**Contenus publiés au lancement,** complétés par une production mensuelle.",
+     "value": 30
+    },
+    {
+     "_key": "stat2",
+     "_type": "caseStat",
+     "suffix": "+",
+     "text": "**Leads générés par jour** grâce aux campagnes d’acquisition.",
+     "value": 10
+    },
+    {
+     "_key": "stat3",
+     "_type": "caseStat",
+     "text": "**Inscriptions par mois** sur la plateforme.",
+     "value": 100
+    }
+   ],
+   "summary": "Au-delà de ces premiers volumes, Pranéo dispose d’un dispositif qui relie contenus, acquisition payante et mesure des conversions pour accompagner son développement.",
+   "title": [
+    "Les",
+    "premiers",
+    "résultats"
+   ]
+  },
+  "sector": "Plateforme SaaS B2B et B2C",
+  "seo": {
+   "_type": "seo",
+   "title": "Pranéo : comment lancer une offre avec des landing pages dédiées ?"
+  },
+  "slug": {
+   "_type": "slug",
+   "current": "praneo"
+  },
+  "soon": false,
+  "tag": "Landing pages · Bien-être",
+  "tags": [
+   {
+    "_key": "tag1",
+    "_type": "caseTag",
+    "expertise": "acquisition",
+    "label": "Acquisition et performance"
+   },
+   {
+    "_key": "tag2",
+    "_type": "caseTag",
+    "expertise": "branding",
+    "label": "Branding et contenu"
+   },
+   {
+    "_key": "tag3",
+    "_type": "caseTag",
+    "expertise": "conseil",
+    "label": "Conseil"
+   },
+   {
+    "_key": "tag4",
+    "_type": "caseTag",
+    "label": "SEO / Landing page"
+   }
+  ],
+  "title": "Pranéo"
+ }
+]

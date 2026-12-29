@@ -30,6 +30,13 @@ export function parseConsent(cookies: string, gaId = GA_ID): Consent | null {
   return { audience: v === "oui" };
 }
 
+/**
+ * Script posé juste avant le bandeau dans le HTML : si un choix valable existe déjà (mêmes règles que parseConsent),
+ * il marque <html> et le bandeau n'est jamais affiché. Placé après, il laissait passer une image du bandeau.
+ */
+export const hideIfChosen = (gaId = GA_ID) =>
+  `if(/(^|; )${CONSENT_COOKIE}=${scope(gaId)}\\.(oui|non)(;|$)/.test(document.cookie))document.documentElement.dataset.consent=""`;
+
 export function saveConsent(c: Consent) {
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${CONSENT_COOKIE}=${serializeConsent(c)}; Path=/; Max-Age=${CONSENT_DAYS * 86400}; SameSite=Lax${secure}`;

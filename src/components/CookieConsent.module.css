@@ -13,6 +13,16 @@
   border: 1px solid var(--graphite);
   border-top: 2px solid var(--turquoise);
 }
+/* Choix déjà fait (repéré par le script du HTML, voir lib/consent.ts) : rien ne s'affiche en attendant React */
+:global(html[data-consent]) .pending {
+  display: none;
+}
+/* Sans JavaScript, le bandeau ne pourrait pas être fermé (et aucun outil n'est chargé) */
+@media (scripting: none) {
+  .panel {
+    display: none;
+  }
+}
 .panel:focus {
   outline: none;
 }

@@ -12,6 +12,7 @@ import Cursor from "@/components/Cursor";
 import CookieConsent from "@/components/CookieConsent";
 import { politiqueConfidentialite } from "@/content/legal";
 import { isMaintenanceOn } from "@/lib/maintenance";
+import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 const FALLBACK: Metadata = {
@@ -31,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const image = imageUrl(seo?.image, 1200, 630);
   const images = image ? [{ url: image, alt: clean(seo?.image?.alt) || title }] : undefined;
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website", ...(images && { images }) },

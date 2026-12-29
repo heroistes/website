@@ -20,6 +20,26 @@ export function onIdle(cb: () => void): () => void {
   };
 }
 
+/** Comme `onIdle`, mais attend en plus que `el` soit à moins d'un écran et demi du visiteur. */
+export function onNear(el: Element, cb: () => void): () => void {
+  let io: IntersectionObserver | undefined;
+  const stop = onIdle(() => {
+    io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io!.disconnect();
+        cb();
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(el);
+  });
+  return () => {
+    stop();
+    io?.disconnect();
+  };
+}
+
 /** Petits écrans ou écrans tactiles : rendu WebGL allégé (densité 1, 30 images/s). */
 export const liteGraphics = () => window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
 
