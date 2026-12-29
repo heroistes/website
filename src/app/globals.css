@@ -26,14 +26,22 @@
   --stagger: 60ms;
 
   /* Unité maquette : 1 px de la maquette 1920 × 1080, mise à l'échelle de l'écran */
-  --u: min(calc(100vw / 1920), calc(100svh / 1080));
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
   /* Positions verticales : 1 px de hauteur maquette */
-  --uy: calc(100svh / 1080);
+  --uy: calc(100vh / 1080);
 
   /* Grille : marges 40 desktop, 16 mobile */
   --gut: max(16px, calc(40 * var(--u)), env(safe-area-inset-left, 0px));
 
   color-scheme: dark;
+}
+
+/* Safari < 15.4 ne connaît pas svh : les unités ci-dessus restent en vh, svh seulement s'il est pris en charge */
+@supports (height: 1svh) {
+  :root {
+    --u: min(calc(100vw / 1920), calc(100svh / 1080));
+    --uy: calc(100svh / 1080);
+  }
 }
 
 /* Mobile et tablette portrait (≤ 1024 px) : mises en page empilées ; l'unité maquette est

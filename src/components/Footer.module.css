@@ -4,7 +4,9 @@
   position: relative;
   z-index: 3;
   /* chevauche le dernier écran des engagements et l'écran pendant lequel ils restent épinglés (HorizontalScroll `hold`) */
+  margin-top: -200vh;
   margin-top: -200svh;
+  overflow-x: hidden;
   overflow-x: clip;
   pointer-events: none;
 }
@@ -12,6 +14,7 @@
 .zone::after {
   content: "";
   display: block;
+  height: 200vh;
   height: 200svh;
 }
 .track {
@@ -25,6 +28,7 @@
   top: 0;
   right: 100%;
   width: 100vw;
+  height: 100vh;
   height: 100svh;
   display: flex;
   align-items: center;
@@ -182,6 +186,10 @@
   color: #2e2e2e;
   transition: color var(--dur-m);
 }
+/* Newsletter masquée : LinkedIn, copyright et e-mail descendent en bas de la colonne, face au bouton d'envoi */
+.brand:has(+ .linkedin) {
+  margin-bottom: auto;
+}
 .linkedin svg {
   display: block;
   width: 100%;
@@ -193,7 +201,28 @@
 .copyright {
   margin-top: calc(30 * var(--u));
   font-size: max(12px, calc(16 * var(--u)));
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em; /* tient sur une ligne avec les deux liens */
+}
+.copyright span {
+  white-space: nowrap;
+}
+.copyright i {
+  font-style: normal;
+}
+/* Colonne trop étroite pour une seule ligne : les liens passent sous le copyright, sans tirets */
+@media (max-width: 1439px) {
+  .links {
+    display: block;
+    margin-top: 6px;
+  }
+  .copyright i {
+    display: none;
+  }
+  .copyright a,
+  .copyright button {
+    display: inline-block;
+    margin-right: 20px;
+  }
 }
 .email {
   display: flex;
@@ -331,27 +360,38 @@
   padding: max(12px, calc(15 * var(--u))) max(18px, calc(26 * var(--u)));
   text-align: center;
 }
-.privacy {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 calc(28 * var(--u));
+.rgpd {
+  max-width: max(320px, calc(760 * var(--u)));
   margin: calc(-14 * var(--u)) 0 0 calc(33 * var(--u));
   font-size: max(11px, calc(13 * var(--u)));
-  color: #595959; /* contraste AA sur le fond clair */;
+  line-height: 1.55;
+  color: #595959; /* contraste AA sur le fond clair */
 }
-.privacy a {
+.copyright button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.rgpd a,
+.copyright a,
+.copyright button {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.privacy a:hover {
+.rgpd a:hover,
+.copyright a:hover,
+.copyright button:hover {
   color: var(--encre);
 }
-.privacy a:focus-visible {
+.rgpd a:focus-visible,
+.copyright a:focus-visible,
+.copyright button:focus-visible {
   outline: 2px solid var(--encre);
   outline-offset: 3px;
-}
-.newsletter .privacy {
-  margin: calc(20 * var(--u)) 0 0;
 }
 
 /* ---------- Pages détail : footer vertical dans le flux ----------
@@ -433,7 +473,7 @@
   .field,
   .message,
   .intro,
-  .privacy {
+  .rgpd {
     padding-left: 0;
     margin-left: 0;
   }
@@ -477,11 +517,9 @@
   .linkedin {
     width: 44px;
   }
-  .privacy {
-    column-gap: 24px;
-  }
-  .privacy a {
-    display: inline-block;
+  /* zone tactile, sans effet sur la hauteur de ligne */
+  .copyright a,
+  .copyright button {
     padding: 14px 0;
   }
   .send {
@@ -490,7 +528,7 @@
 }
 @media (max-width: 1024px) {
   .subscribe,
-  .privacy {
+  .rgpd {
     font-size: 12px;
   }
 }

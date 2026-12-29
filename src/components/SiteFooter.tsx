@@ -9,14 +9,12 @@ export default async function SiteFooter({
   staticTone,
   flat,
   hideTitle,
-  visualMark,
 }: {
   lead: string[];
   staticTone?: "light";
   /** Pages détail : footer vertical dans le flux (voir Footer). */
   flat?: boolean;
   hideTitle?: boolean;
-  visualMark?: boolean;
 }) {
   const options = await getDynamicFetchOptions();
   const [{ data }, { data: formData }] = await Promise.all([
@@ -25,5 +23,5 @@ export default async function SiteFooter({
   ]);
   const s = data as SETTINGS_QUERY_RESULT;
   const settings = s ? { _id: s._id, _type: s._type, footer: s.footer, social: s.social } : null;
-  return <Footer lead={lead} settings={settings} contactForm={formData as CONTACT_FORM_QUERY_RESULT} staticTone={staticTone} flat={flat} hideTitle={hideTitle} visualMark={visualMark} />;
+  return <Footer lead={lead} settings={settings} contactForm={formData as CONTACT_FORM_QUERY_RESULT} staticTone={staticTone} flat={flat} hideTitle={hideTitle} />;
 }

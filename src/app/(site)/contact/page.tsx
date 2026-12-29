@@ -17,7 +17,7 @@ export default function ContactPage() {
   if (!isMaintenanceOn()) notFound();
   return (
     <main className={styles.page}>
-      <SiteFooter lead={[]} staticTone="light" flat hideTitle visualMark />
+      <SiteFooter lead={[]} staticTone="light" flat hideTitle />
     </main>
   );
 }

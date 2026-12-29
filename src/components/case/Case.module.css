@@ -10,6 +10,7 @@
   background: var(--fond-clair);
   color: var(--encre);
   padding: calc(133 * var(--u)) 0 calc(var(--end-gap, 172) * var(--u));
+  overflow-x: hidden;
   overflow-x: clip;
 }
 .axis {

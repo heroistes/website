@@ -4,7 +4,9 @@
   /* Un peu plus étroite que l'écran : réduit le vide entre deux engagements */
   flex: 0 0 calc(1700 * var(--u));
   width: calc(1700 * var(--u));
+  height: 100vh;
   height: 100svh;
+  overflow: hidden;
   overflow: clip;
   background: var(--fond-clair);
   color: var(--encre);

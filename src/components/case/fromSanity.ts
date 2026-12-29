@@ -44,6 +44,7 @@ export function heroFromSanity(c: CaseData, doc: CaseDoc, layout: CaseLayout): C
       : discSrc
         ? { src: discSrc, alt: clean(c.logo?.alt) ?? "", w: 123, h: 123, disc: true, edit: editAttr(doc, "logo") }
         : undefined,
+    testimonial: layout.testimonial,
     layout: layout.hero,
   };
 }

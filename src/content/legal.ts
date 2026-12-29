@@ -1,7 +1,7 @@
 /**
  * Textes des pages légales, fournis par le client (document du 16/12/2026).
  * Politique de confidentialité adaptée à l'état réel du site le 25/12/2026 (choix client) : à compléter le jour où
- * la newsletter, une mesure d'audience ou un bandeau cookies sont mis en service.
+ * la newsletter ou une mesure d'audience sont mises en service. Section Cookies mise à jour avec le bandeau (29/12/2026).
  * Paragraphe : une chaîne ; liste : un tableau de chaînes. Lien dans le texte : [libellé](adresse).
  */
 export type LegalBlock = string | string[];
@@ -119,7 +119,12 @@ export const politiqueConfidentialite: LegalContent = {
     {
       title: "Cookies",
       blocks: [
-        "Le site n’utilise aucun cookie publicitaire ni cookie de mesure d’audience. Seuls des cookies strictement nécessaires à son fonctionnement et à la sécurité du formulaire peuvent être déposés : ils ne demandent pas de consentement.",
+        "Le site n’utilise aucun cookie publicitaire et, à ce jour, aucun cookie de mesure d’audience.",
+        [
+          "Cookies strictement nécessaires : sécurité du formulaire contre les robots (Cloudflare) et mémorisation de votre choix (« heroistes_consent », conservé 6\u00a0mois). Ils ne demandent pas de consentement.",
+          "Mesure d’audience : un cookie de ce type ne serait déposé qu’avec votre accord.",
+        ],
+        "Vous pouvez accepter, refuser ou modifier votre choix à tout moment avec « Gérer les cookies », en bas de chaque page.",
       ],
     },
     {
@@ -137,6 +142,3 @@ export const politiqueConfidentialite: LegalContent = {
     },
   ],
 };
-
-/** Liens affichés dans le footer. */
-export const legalLinks = [mentionsLegales, politiqueConfidentialite].map(({ title, href }) => ({ label: title, href }));

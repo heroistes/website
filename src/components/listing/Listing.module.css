@@ -132,6 +132,7 @@
 .list {
   padding: calc(88 * var(--u)) calc(120 * var(--u)) calc(160 * var(--u));
   background: #0f0f0f;
+  overflow-x: hidden;
   overflow-x: clip; /* la toile fait 100vw, barre de défilement comprise */
   isolation: isolate;
 }

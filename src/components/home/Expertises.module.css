@@ -9,7 +9,9 @@
   position: relative;
   flex: 0 0 100vw;
   width: 100vw;
+  height: 100vh;
   height: 100svh;
+  overflow: hidden;
   overflow: clip;
   color: var(--blanc);
 }

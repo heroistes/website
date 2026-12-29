@@ -1,6 +1,7 @@
 /* Cotes : maquette « Section Solutions » 1920 px de large, 1 px = var(--u) */
 .section {
   position: relative;
+  overflow: hidden;
   overflow: clip;
   padding: calc(135 * var(--u)) var(--gut) calc(150 * var(--u));
   background:

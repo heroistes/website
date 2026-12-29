@@ -1,7 +1,9 @@
 /* Cotes : maquette « Page - 404 Md2 » 1920 × 1080, 1 px = var(--u) */
 .page {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
+  overflow: hidden;
   overflow: clip;
   background: var(--noir);
   color: var(--blanc);

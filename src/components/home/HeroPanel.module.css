@@ -3,7 +3,9 @@
   position: relative;
   flex: 0 0 100vw;
   width: 100vw;
+  height: 100vh;
   height: 100svh;
+  overflow: hidden;
   overflow: clip;
   background: var(--noir);
   color: var(--blanc);
@@ -145,6 +147,7 @@
   .hero {
     flex: none;
     width: 100%;
+    min-height: 100vh;
     min-height: 100svh;
     height: auto;
   }
@@ -158,6 +161,7 @@
   }
   /* Le texte démarre en haut ; le surtitre est posé juste au-dessus du grand titre */
   .content {
+    min-height: 100vh;
     min-height: 100svh;
     justify-content: flex-start;
     padding: 88px var(--gut) var(--section-y);
@@ -187,6 +191,7 @@
 @media (max-width: 767px) {
   /* La photo commence au niveau des boutons, même sur un petit écran */
   .hero {
+    min-height: max(100vh, 740px);
     min-height: max(100svh, 740px);
   }
   .bg,

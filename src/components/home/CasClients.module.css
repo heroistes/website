@@ -7,10 +7,12 @@
 
 /* ---------- Intro claire ---------- */
 .intro {
-  --vy: calc(100svh / 908);
+  --vy: calc(100vh / 908);
   position: relative;
+  height: 100vh;
   height: 100svh;
   min-height: 560px;
+  overflow: hidden;
   overflow: clip;
   /* Secours sans WebGL : la même image, fixe */
   background: url("/images/b2b-bg.webp") right top / cover no-repeat #efefef;
@@ -146,18 +148,22 @@
    commence à monter par-dessus. Le dernier n'est pas tenu : la page repart aussitôt (sinon la
    molette tourne dans le vide). */
 .item {
+  height: 200vh;
   height: 200svh;
 }
 .item + .item {
+  margin-top: -100vh;
   margin-top: -100svh;
 }
 .item:last-child {
+  height: 100vh;
   height: 100svh;
 }
 .slide {
-  --vy: calc(100svh / 1009);
+  --vy: calc(100vh / 1009);
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
@@ -426,6 +432,7 @@
     flex: none;
     width: 100%;
     aspect-ratio: auto;
+    height: min(calc((100vw - 2 * var(--gut)) * 0.75), 44vh);
     height: min(calc((100vw - 2 * var(--gut)) * 0.75), 44svh);
   }
   .tag {
@@ -479,6 +486,7 @@
 /* Petits téléphones (hauteur ≤ 700 px) : photo un peu moins haute pour que tout tienne */
 @media (max-width: 1024px) and (max-height: 700px) {
   .card {
+    height: min(calc((100vw - 2 * var(--gut)) * 0.62), 36vh);
     height: min(calc((100vw - 2 * var(--gut)) * 0.62), 36svh);
   }
   .slide {
@@ -490,6 +498,7 @@
     padding-top: 96px;
   }
   .card {
+    height: min(calc((100vw - 2 * var(--gut)) * 0.56), 46vh);
     height: min(calc((100vw - 2 * var(--gut)) * 0.56), 46svh);
   }
   .logo {
@@ -518,5 +527,15 @@
   }
   .slide {
     position: relative;
+  }
+}
+
+/* Safari < 15.4 : vh par défaut, svh s'il est pris en charge */
+@supports (height: 1svh) {
+  .intro {
+    --vy: calc(100svh / 908);
+  }
+  .slide {
+    --vy: calc(100svh / 1009);
   }
 }

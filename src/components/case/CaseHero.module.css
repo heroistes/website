@@ -138,6 +138,40 @@
   margin: calc(var(--tags-gap, 47) * var(--u)) 0 0 calc(5 * var(--u));
 }
 
+/* Témoignage du client : moitié gauche, première ligne au niveau de celle de l'introduction.
+   (La marge haute de l'introduction sort de .texts, dont le haut est donc celui du texte.) */
+.texts {
+  position: relative;
+}
+.quote {
+  position: absolute;
+  top: calc(-2 * var(--u)); /* même ligne de base malgré la taille différente */
+  right: calc(100% + 109 * var(--u));
+  width: calc(590 * var(--u));
+  margin: 0;
+  font-size: max(14px, calc(18 * var(--u)));
+  line-height: 1.5;
+}
+.quote blockquote {
+  margin: 0;
+  font-style: italic;
+}
+.quote svg {
+  position: absolute;
+  bottom: calc(100% + 22 * var(--u));
+  left: 0;
+  width: max(28px, calc(44 * var(--u)));
+  height: auto;
+  color: var(--turquoise);
+}
+.quote figcaption {
+  margin-top: calc(22 * var(--u));
+  font-size: max(13px, calc(16 * var(--u)));
+}
+.quote figcaption strong {
+  font-weight: 900;
+}
+
 /* Mobile et tablette portrait : une colonne, trait central masqué */
 @media (max-width: 1024px) {
   .hero {
@@ -151,6 +185,23 @@
     width: 100%;
     /* même départ que « Cas clients » et « L’agence » */
     padding: 136px var(--gut) 0;
+  }
+  .quote {
+    position: static;
+    width: auto;
+    max-width: 560px;
+    margin-top: 56px;
+    font-size: 15px;
+  }
+  .quote svg {
+    position: static;
+    display: block;
+    width: 36px;
+    margin-bottom: 18px;
+  }
+  .quote figcaption {
+    margin-top: 16px;
+    font-size: 14px;
   }
   .hero::after {
     background: linear-gradient(to bottom, rgba(14, 14, 14, 0.2), rgba(14, 14, 14, 0.6));

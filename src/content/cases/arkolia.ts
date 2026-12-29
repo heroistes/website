@@ -5,6 +5,11 @@ export const arkolia: CaseLayout = {
   hero: {
     logoGap: 56,
   },
+  testimonial: {
+    text: "Avec Héroïstes, nous avons trouvé une agence qui comprend parfaitement nos enjeux business, nos cibles et la complexité des cycles de vente industriels BtoB. Leur force réside dans une véritable culture du résultat : transformer chaque action marketing en opportunités commerciales concrètes et contribuer directement à notre croissance.",
+    author: "Marie VADOT",
+    role: "Chef de projet marketing",
+  },
   endGap: 137,
   results: {
     statSize: 94,

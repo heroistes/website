@@ -8,6 +8,7 @@
   position: relative;
   /* au-dessus du dernier chapitre clair, qu'elles recouvrent en montant */
   z-index: 1;
+  overflow: hidden;
   overflow: clip;
   color: var(--blanc);
   background:
@@ -509,9 +510,11 @@
   .stats {
     min-height: 0;
   }
+  /* colonne unique : les retours à la ligne prévus pour l'ordinateur sont ignorés, le texte tient sur une ligne */
   .statText {
-    max-width: 420px;
+    max-width: none;
     margin-top: 12px;
+    white-space: normal;
   }
   .summary {
     max-width: 640px;

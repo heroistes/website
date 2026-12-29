@@ -160,6 +160,8 @@ export type CaseSection = {
   parts: CasePart[];
 };
 
+export type Testimonial = { text: string; author: string; role: string };
+
 export type HeroLayout = {
   /** Hauteur du bloc logo + nom + sous-titre (380 par défaut) et écarts qui en dépendent. */
   headHeight?: number;
@@ -192,6 +194,8 @@ export type PartLayout = {
  */
 export type CaseLayout = {
   hero?: HeroLayout;
+  /** Témoignage du client, sans guillemets (icône ajoutée), dans la moitié gauche de l'en-tête (à passer dans Sanity après validation). */
+  testimonial?: Testimonial;
   /** Écart avant les pastilles d'expertises de l'en-tête (45 par défaut). */
   tagsGap?: number;
   /** Espace sous le dernier chapitre (172 par défaut). */

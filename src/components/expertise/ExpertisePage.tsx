@@ -102,28 +102,31 @@ export default async function ExpertisePage({ slug }: { slug: string }) {
           ))}
         </div>
 
-        <section className={styles.cases} aria-labelledby="cas-lies">
-          <h2 id="cas-lies">
-            <small>Découvrez</small> Nos cas clients.
-          </h2>
-          <div className={styles.cards}>
-            {cases.map((p) => (
-              <article key={p.slug} data-in>
-                <div className={styles.photo}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {p.card && <img src={p.card} alt="" width={780} height={500} loading="lazy" />}
-                  <p>{p.sector}</p>
-                </div>
-                <h3>{p.name}</h3>
-                <p className={styles.cardText}>{p.subtitle}</p>
-                <p className={styles.link}>
-                  {p.soon ? "Bientôt disponible" : "Découvrez"}{" "}
-                  {p.soon ? <strong>le cas {p.name}</strong> : <a href={caseHref(p.slug)}>le cas {p.name}</a>}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
+        {/* Tous les cas liés masqués (« Masquer du site ») : la section disparaît, elle revient avec eux */}
+        {cases.length > 0 && (
+          <section className={styles.cases} aria-labelledby="cas-lies">
+            <h2 id="cas-lies">
+              <small>Découvrez</small> Nos cas clients.
+            </h2>
+            <div className={styles.cards}>
+              {cases.map((p) => (
+                <article key={p.slug} data-in>
+                  <div className={styles.photo}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {p.card && <img src={p.card} alt="" width={780} height={500} loading="lazy" />}
+                    <p>{p.sector}</p>
+                  </div>
+                  <h3>{p.name}</h3>
+                  <p className={styles.cardText}>{p.subtitle}</p>
+                  <p className={styles.link}>
+                    {p.soon ? "Bientôt disponible" : "Découvrez"}{" "}
+                    {p.soon ? <strong>le cas {p.name}</strong> : <a href={caseHref(p.slug)}>le cas {p.name}</a>}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <SiteFooter lead={[]} staticTone="light" flat hideTitle />
     </>

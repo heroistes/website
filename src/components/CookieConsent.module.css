@@ -1,0 +1,92 @@
+/* Bandeau de consentement : carte sombre en bas à droite, au-dessus du menu et sous le curseur */
+.panel {
+  position: fixed;
+  z-index: 900;
+  right: 24px;
+  bottom: 24px;
+  width: min(520px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--noir);
+  color: var(--blanc);
+  border: 1px solid var(--graphite);
+  border-top: 2px solid var(--turquoise);
+}
+.panel:focus {
+  outline: none;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.1;
+}
+.text {
+  margin-top: 12px;
+  color: #e1e1e1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.text a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text a:hover {
+  color: var(--turquoise);
+}
+.text a:focus-visible,
+.option input:focus-visible {
+  outline: 2px solid var(--turquoise);
+  outline-offset: 3px;
+}
+.options {
+  margin-top: 18px;
+  border-top: 1px solid var(--graphite);
+}
+.option {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--graphite);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.option input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--turquoise);
+}
+.option small {
+  display: block;
+  margin-top: 4px;
+  color: var(--gris-clair);
+  font-size: 13px;
+}
+/* Refuser et accepter : même taille, même style (exigence CNIL) */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+.actions button {
+  padding-inline: 12px;
+  text-align: center;
+}
+.actions button:last-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 767px) {
+  .panel {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    padding: 20px;
+  }
+  .title {
+    font-size: 22px;
+  }
+}

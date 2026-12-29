@@ -2,6 +2,7 @@
 .page {
   --u: calc(100vw / 1920);
   --line: #2b2b2c;
+  overflow-x: hidden;
   overflow-x: clip;
   padding-top: calc(79 * var(--u)); /* place du menu fixe */
   background: #0a0a0b;
@@ -265,6 +266,11 @@
   white-space: pre-line;
 }
 
+/* Sans cas clients liés, les textes ferment la page */
+.blocks:last-child {
+  padding-bottom: calc(180 * var(--u));
+}
+
 /* ---------- Cas clients liés ---------- */
 .cases {
   padding: calc(40 * var(--u)) calc(128 * var(--u)) calc(180 * var(--u));
@@ -505,6 +511,9 @@
   }
   .blocks {
     padding: var(--section-y) var(--gut) 0;
+  }
+  .blocks:last-child {
+    padding-bottom: var(--section-y);
   }
   .blocks p {
     padding: 32px 0;

@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import RichText from "@/components/RichText";
 import type { CaseTag, HeroLayout } from "@/content/cases";
+import type { Testimonial } from "@/content/cases/types";
+import { fr } from "@/lib/typography";
 import CaseTags from "./CaseTags";
 import styles from "./CaseHero.module.css";
 
@@ -12,11 +14,19 @@ export type CaseHeroData = {
   subtitle: string[];
   intro?: string | null;
   highlights?: string[];
+  testimonial?: Testimonial;
   background?: Img;
   logo?: Img & { w: number; h: number; disc?: boolean };
   /** Réglages d'un cas rédigé dans le code (px à 1920). */
   layout?: HeroLayout;
 };
+
+/** Guillemet anglais ouvrant. */
+const QuoteIcon = () => (
+  <svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true">
+    <path d="M13 0v5C9 6 7 8.5 7 12h6v12H0V13C0 5.5 5 .8 13 0ZM32 0v5c-4 1-6 3.5-6 7h6v12H19V13C19 5.5 24 .8 32 0Z" />
+  </svg>
+);
 
 /**
  * En-tête sombre : fond en niveaux de gris, trait central, colonne de droite (logo, nom, sous-titre, intro, points
@@ -69,22 +79,33 @@ export default function CaseHero({ hero, tags, tagsGap }: { hero: CaseHeroData; 
             </p>
           )}
         </div>
-        {hero.intro && (
-          <p className={styles.intro}>
-            <RichText text={hero.intro} />
-          </p>
-        )}
-        {tags?.length ? (
-          <CaseTags tags={tags} className={styles.tags} />
-        ) : (
-          !!hero.highlights?.length && (
-            <ul className={styles.highlights}>
-              {hero.highlights.map((h, i) => (
-                <li key={i}>{h}</li>
-              ))}
-            </ul>
-          )
-        )}
+        <div className={styles.texts}>
+          {hero.intro && (
+            <p className={styles.intro}>
+              <RichText text={hero.intro} />
+            </p>
+          )}
+          {tags?.length ? (
+            <CaseTags tags={tags} className={styles.tags} />
+          ) : (
+            !!hero.highlights?.length && (
+              <ul className={styles.highlights}>
+                {hero.highlights.map((h, i) => (
+                  <li key={i}>{h}</li>
+                ))}
+              </ul>
+            )
+          )}
+          {hero.testimonial && (
+            <figure className={styles.quote}>
+              <QuoteIcon />
+              <blockquote>{fr(hero.testimonial.text)}</blockquote>
+              <figcaption>
+                <strong>{hero.testimonial.author}</strong>, {hero.testimonial.role}
+              </figcaption>
+            </figure>
+          )}
+        </div>
       </div>
     </section>
   );

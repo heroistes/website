@@ -9,6 +9,9 @@ import { SETTINGS_QUERY } from "@/sanity/lib/queries";
 import type { SETTINGS_QUERY_RESULT } from "../../../sanity.types";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
+import CookieConsent from "@/components/CookieConsent";
+import { politiqueConfidentialite } from "@/content/legal";
+import { isMaintenanceOn } from "@/lib/maintenance";
 import "../globals.css";
 
 const FALLBACK: Metadata = {
@@ -55,6 +58,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <SmoothScroll>{children}</SmoothScroll>
+      <CookieConsent policyHref={isMaintenanceOn() ? undefined : politiqueConfidentialite.href} />
       <Cursor />
       <Suspense>
         <DraftTools />

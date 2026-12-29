@@ -3,4 +3,8 @@
 .page [data-legal] {
   display: none;
 }
-
+/* La politique n'est pas accessible pendant la maintenance : son nom reste dans la mention RGPD, sans lien */
+.page [data-policy] {
+  pointer-events: none;
+  text-decoration: none;
+}

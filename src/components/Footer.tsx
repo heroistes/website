@@ -7,7 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RichText from "@/components/RichText";
 import { LogoMark } from "@/components/Logo";
-import { legalLinks } from "@/content/legal";
+import { mentionsLegales, politiqueConfidentialite } from "@/content/legal";
+import { CONSENT_OPEN } from "@/lib/consent";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import type { SETTINGS_QUERY_RESULT } from "../../sanity.types";
@@ -47,18 +48,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const GENERIC_ERROR = "L’envoi n’a pas abouti. Réessayez dans un instant.";
 
-/** Liens vers les pages légales, sous le formulaire et sous la newsletter (masqués en mode maintenance, voir contact.module.css). */
-function LegalLinks() {
-  return (
-    <p className={styles.privacy} data-legal>
-      {legalLinks.map((l) => (
-        <a key={l.href} href={l.href}>
-          {l.label}
-        </a>
-      ))}
-    </p>
-  );
-}
+/** Newsletter masquée pour le moment (demande client, 29/12/2026) : passer à true pour la réafficher. */
+const SHOW_NEWSLETTER = false;
 
 type FormField = {
   key: "lastName" | "firstName" | "email" | "phone" | "subject" | "description";
@@ -108,7 +99,6 @@ export default function Footer({
   staticTone,
   flat = false,
   hideTitle = false,
-  visualMark = false,
 }: {
   lead: string[];
   /** Page à fond clair fixe (pages détail) : aucun changement de ton du header au défilement. */
@@ -120,8 +110,6 @@ export default function Footer({
   flat?: boolean;
   /** Masque le panneau « Votre prochaine étape » (une section de la page le remplace). */
   hideTitle?: boolean;
-  /** Symbole Héroïstes superposé au bord droit de la photo (maquette « Footer »), sans lien. */
-  visualMark?: boolean;
   settings: Pick<NonNullable<SETTINGS_QUERY_RESULT>, "_id" | "_type" | "footer" | "social"> | null;
   /** Configuration du formulaire de contact (Sanity) ; repli sur les valeurs par défaut si absente. */
   contactForm?: ContactFormConfig | null;
@@ -170,8 +158,7 @@ export default function Footer({
   }
 
   const f = settings?.footer;
-  const visualSrc = imageUrl(f?.visual, 652, 436);
-  const framedSrc = visualMark ? imageUrl(f?.visual, 536, 436) : null;
+  const visualSrc = imageUrl(f?.visual, 536, 436);
   const visualAlt = visualSrc ? clean(f?.visual?.alt) || footer.visualAlt : footer.visualAlt;
   const email = f?.email || footer.email;
   const emailHref = clean(email);
@@ -265,52 +252,46 @@ export default function Footer({
 
         {/* Colonne gauche : marque, newsletter, contact */}
         <div className={styles.brandCol}>
-          {framedSrc ? (
-            <div className={`${styles.visual} ${styles.visualFrame}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={framedSrc} alt={visualAlt} width={536} height={436} loading="lazy" />
-              <LogoMark className={styles.visualMark} variant="light" />
-            </div>
-          ) : (
-          <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className={styles.visual}
-            src={visualSrc ?? footer.visual}
-            alt={visualAlt}
-            width={652}
-            height={436}
-            loading="lazy"
-            data-sanity={visualSrc && settings ? editAttr({ _id: clean(settings._id), _type: clean(settings._type) }, "footer.visual") : undefined}
-          />
-          </>
-          )}
+          {/* Photo et symbole Héroïstes superposé à son bord droit (maquette « Footer ») */}
+          <div className={`${styles.visual} ${styles.visualFrame}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={visualSrc ?? footer.visual}
+              alt={visualAlt}
+              width={536}
+              height={436}
+              loading="lazy"
+              data-sanity={visualSrc && settings ? editAttr({ _id: clean(settings._id), _type: clean(settings._type) }, "footer.visual") : undefined}
+            />
+            <LogoMark className={styles.visualMark} variant="light" />
+          </div>
 
           <p className={styles.brand}>
             {footer.brand}
             <span>{f?.baseline || footer.baseline}</span>
           </p>
 
-          <form className={styles.newsletter} onSubmit={(e) => e.preventDefault()}>
-            {/* [À brancher] inscription newsletter (outil d'e-mailing à définir) */}
-            <h3 className={styles.newsTitle}>{f?.newsletterTitle || footer.newsletter.title}</h3>
-            <label className="visually-hidden" htmlFor="news-email">
-              Votre adresse e-mail
-            </label>
-            <input
-              id="news-email"
-              className={styles.input}
-              type="email"
-              name="email"
-              required
-              autoComplete="email"
-              placeholder={footer.newsletter.placeholder}
-            />
-            <button type="submit" className={styles.subscribe}>
-              {footer.newsletter.submit}
-            </button>
-            <LegalLinks />
-          </form>
+          {SHOW_NEWSLETTER && (
+            <form className={styles.newsletter} onSubmit={(e) => e.preventDefault()}>
+              {/* [À brancher] inscription newsletter (outil d'e-mailing à définir) */}
+              <h3 className={styles.newsTitle}>{f?.newsletterTitle || footer.newsletter.title}</h3>
+              <label className="visually-hidden" htmlFor="news-email">
+                Votre adresse e-mail
+              </label>
+              <input
+                id="news-email"
+                className={styles.input}
+                type="email"
+                name="email"
+                required
+                autoComplete="email"
+                placeholder={footer.newsletter.placeholder}
+              />
+              <button type="submit" className={styles.subscribe}>
+                {footer.newsletter.submit}
+              </button>
+            </form>
+          )}
 
           <a className={styles.linkedin} href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Héroïstes sur LinkedIn">
             <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -321,7 +302,22 @@ export default function Footer({
               />
             </svg>
           </a>
-          <p className={styles.copyright}>{f?.copyright || footer.copyright}</p>
+          <p className={styles.copyright}>
+            {f?.copyright || footer.copyright}{" "}
+            <span className={styles.links}>
+              {/* Masqué en mode maintenance (voir contact.module.css) */}
+              <span data-legal>
+                <i aria-hidden="true">— </i>
+                <a href={mentionsLegales.href}>{mentionsLegales.title}</a>
+              </span>{" "}
+              <span>
+                <i aria-hidden="true">— </i>
+                <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN))}>
+                  Gérer les cookies
+                </button>
+              </span>
+            </span>
+          </p>
           <a className={styles.email} href={`mailto:${emailHref}`}>
             <span>{email.split("@")[0]}</span>
             <span>@{email.split("@")[1]}</span>
@@ -386,8 +382,17 @@ export default function Footer({
             >
               {message}
             </p>
-            {/* Phrase sur les données retirée (demande client, 11/12/2026) ; liens légaux ajoutés (demande client, 25/12/2026) */}
-            <LegalLinks />
+            {/* Mention RGPD, texte fourni par le client (29/12/2026) ; durée à garder identique à celle de la politique (legal.ts) */}
+            <p className={styles.rgpd}>
+              Les informations recueillies sur ce formulaire sont enregistrées dans un fichier informatisé par HÉROÏSTES afin de permettre le
+              traitement de votre demande. Elles sont conservées pendant 3&nbsp;ans et sont destinées aux services concernés de HÉROÏSTES.
+              Conformément au RGPD, vous pouvez exercer vos droits d’accès, de rectification et de suppression de vos données personnelles en
+              consultant notre page{" "}
+              <a href={politiqueConfidentialite.href} data-policy>
+                {politiqueConfidentialite.title}
+              </a>
+              .
+            </p>
           </form>
         </div>
         </div>
