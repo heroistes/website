@@ -1,5 +1,6 @@
 import RichText from "@/components/RichText";
 import { expertiseHref, expertisePages } from "@/content/expertises";
+import { fr } from "@/lib/typography";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import SwipeRow from "./SwipeRow";
@@ -25,8 +26,8 @@ function Card({ item, num, i }: { item: ExpertiseCardData; num: number; i: numbe
       </span>
       <div className={styles.desc}>
         <p>
-          <strong>{item.lead}</strong>
-          {item.text && <> {item.text}</>}
+          <strong>{fr(item.lead ?? "")}</strong>
+          {item.text && <> {fr(item.text)}</>}
         </p>
       </div>
       <h3 id={`exp-${num}`} className={styles.cardTitle}>

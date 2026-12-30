@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import RichText from "@/components/RichText";
+import { fr } from "@/lib/typography";
 import styles from "./Case.module.css";
 
 export type CaseIntroData = {
@@ -21,7 +22,7 @@ export default function CaseIntro({ intro }: { intro: CaseIntroData }) {
         {!!title.length && (
           <h2 className={styles.h2}>
             {title.map((l, i) => (
-              <span key={i}>{i ? " " : ""}{l}</span>
+              <span key={i}>{i ? " " : ""}{fr(l)}</span>
             ))}
           </h2>
         )}

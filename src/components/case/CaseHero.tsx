@@ -74,7 +74,7 @@ export default function CaseHero({ hero, tags, tagsGap }: { hero: CaseHeroData; 
           {!!hero.subtitle.length && (
             <p className={styles.subtitle}>
               {hero.subtitle.map((l, i) => (
-                <span key={i}>{i ? " " : ""}{l}</span>
+                <span key={i}>{i ? " " : ""}{fr(l)}</span>
               ))}
             </p>
           )}

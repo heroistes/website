@@ -266,11 +266,6 @@
   white-space: pre-line;
 }
 
-/* Sans cas clients liés, les textes ferment la page */
-.blocks:last-child {
-  padding-bottom: calc(180 * var(--u));
-}
-
 /* ---------- Cas clients liés ---------- */
 .cases {
   padding: calc(40 * var(--u)) calc(128 * var(--u)) calc(180 * var(--u));
@@ -388,6 +383,13 @@
   outline-offset: 6px;
 }
 
+/* Sans cas liés : bouton vers tous les cas clients */
+.allCases {
+  /* aligné sur les textes ; remonte dans leur marge basse */
+  margin-top: calc(-80 * var(--u));
+  padding: 0 calc(128 * var(--u)) calc(88 * var(--u));
+}
+
 /* Entrées : masquées seulement une fois le script prêt */
 .page[data-ready] [data-in] {
   transition:
@@ -460,6 +462,10 @@
     max-width: none;
     font-size: clamp(44px, 12.4vw, 120px);
   }
+  /* « Développement » tient dans les marges dès 320 px */
+  .long .h1 {
+    font-size: clamp(36px, 12vw, 120px);
+  }
   .sub {
     margin-top: 18px;
     font-size: clamp(18px, 4.8vw, 28px);
@@ -512,8 +518,9 @@
   .blocks {
     padding: var(--section-y) var(--gut) 0;
   }
-  .blocks:last-child {
-    padding-bottom: var(--section-y);
+  .allCases {
+    margin-top: 0;
+    padding: 0 var(--gut) 44px;
   }
   .blocks p {
     padding: 32px 0;

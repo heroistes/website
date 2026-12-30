@@ -251,15 +251,11 @@
   .challenge + .chapter {
     margin-top: 72px;
   }
-  /* plancher abaissé : un mot long (« PROFESSIONNEL ») tient sur une ligne à 375 px */
+  /* Le mot le plus long (--chars lettres) tient toujours sur une ligne : jamais de mot coupé */
   .chapterTitle {
-    font-size: clamp(36px, 10.4vw, 72px);
+    font-size: min(clamp(36px, 10.4vw, 72px), calc((100vw - 2 * var(--gut)) / (var(--chars, 10) * 0.73)));
     line-height: 1.05;
     white-space: normal;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    /* seulement les mots trop longs pour l'écran (« accompagnement ») */
-    hyphenate-limit-chars: 13 6 4;
   }
   /* Ordre de lecture : titre → blocs → image */
   .cols,

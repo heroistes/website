@@ -502,6 +502,13 @@
   }
 }
 
+/* Grande tablette (iPad Pro) : 16 px au doigt aussi, sinon iOS zoome au focus */
+@media (pointer: coarse) {
+  .input {
+    font-size: max(16px, calc(16 * var(--u)));
+  }
+}
+
 /* Mobile et tablette portrait : unité compacte ; champs à 16 px (sinon iOS zoome au focus) */
 @media (max-width: 1024px) {
   .zone {

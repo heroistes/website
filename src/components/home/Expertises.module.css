@@ -341,8 +341,11 @@
   }
 
   .cardsPanel {
+    --card: min(82vw, 420px);
     flex: none;
-    width: max-content;
+    /* largeur calculée : avec max-content, Safari comptait les textes sur une seule ligne et laissait
+       un grand vide après la 3e et la dernière carte */
+    width: calc(var(--n, 3) * var(--card) + (var(--n, 3) - 1) * 16px);
     padding: 0 0 var(--section-y);
   }
   .cards {
@@ -354,7 +357,7 @@
     height: 100%;
   }
   .card {
-    flex: 0 0 min(82vw, 420px);
+    flex: 0 0 var(--card);
     width: auto;
     height: auto;
     min-height: 0;

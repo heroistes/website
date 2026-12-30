@@ -19,6 +19,30 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function CaseResults({ results }: { results: Results }) {
   const ref = useRef<HTMLElement>(null);
+  const rowRef = useRef<HTMLUListElement>(null);
+  const swipeRef = useRef<HTMLDivElement>(null);
+
+  // Mobile : la barre sous les chiffres montre qu'il en reste à balayer, et où l'on en est
+  useEffect(() => {
+    const row = rowRef.current;
+    const swipe = swipeRef.current;
+    if (!row || !swipe) return;
+    const update = () => {
+      const rest = row.scrollWidth - row.clientWidth;
+      const pos = rest > 4 ? Math.min(1, Math.max(0, row.scrollLeft / rest)) : 0;
+      swipe.toggleAttribute("data-on", rest > 4);
+      swipe.toggleAttribute("data-end", pos > 0.95);
+      swipe.style.setProperty("--part", String(row.clientWidth / row.scrollWidth));
+      swipe.style.setProperty("--pos", String(pos));
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(row);
+    row.addEventListener("scroll", update, { passive: true });
+    return () => {
+      ro.disconnect();
+      row.removeEventListener("scroll", update);
+    };
+  }, []);
 
   useEffect(() => {
     const root = ref.current!;
@@ -127,7 +151,7 @@ export default function CaseResults({ results }: { results: Results }) {
             </p>
           )}
           {!!results.stats.length && (
-            <ul className={styles.stats}>
+            <ul ref={rowRef} className={styles.stats}>
               {results.stats.map((s, i) => (
                 <li key={i} data-depth={0.22 + i * 0.08}>
                   <Figure stat={s} />
@@ -137,6 +161,16 @@ export default function CaseResults({ results }: { results: Results }) {
                 </li>
               ))}
             </ul>
+          )}
+          {results.stats.length > 1 && (
+            <div ref={swipeRef} className={styles.swipe} aria-hidden="true">
+              <span>
+                <span />
+              </span>
+              <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M0 6h24M19 1l5 5-5 5" />
+              </svg>
+            </div>
           )}
           {results.summary && (
             <p className={styles.summary} data-depth={0.5}>

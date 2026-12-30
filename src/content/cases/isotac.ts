@@ -28,7 +28,7 @@ export const isotac: CaseLayout = {
   },
   intro: {
     width: 655,
-    imageGap: 2,
+    imageGap: 22,
     image: {
       w: 1325,
       h: 476,

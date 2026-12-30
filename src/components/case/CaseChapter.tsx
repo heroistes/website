@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import RichText from "@/components/RichText";
+import { fr, longestWord } from "@/lib/typography";
 import { clean, editAttr } from "@/sanity/lib/clean";
 import { imageUrl } from "@/sanity/lib/image";
 import type { ChapterLayout } from "@/content/cases";
@@ -40,9 +41,9 @@ export default function CaseChapter({ chapter, doc, layout }: { chapter: Chapter
     <section className={`${styles.section} ${styles.chapter} ${hasTitle ? "" : styles.noTitle}`} style={spacing}>
       {hasTitle && (
         <div data-in>
-          <h2 className={`${styles.display} ${styles.chapterTitle}`}>
+          <h2 className={`${styles.display} ${styles.chapterTitle}`} style={{ "--chars": longestWord((chapter.title ?? []).map(clean)) } as CSSProperties}>
             {chapter.title?.map((l, i) => (
-              <span key={i}>{i ? " " : ""}{l}</span>
+              <span key={i}>{i ? " " : ""}{fr(l)}</span>
             ))}
           </h2>
         </div>
@@ -61,7 +62,7 @@ export default function CaseChapter({ chapter, doc, layout }: { chapter: Chapter
               {!!b.title?.length && (
                 <h3 className={styles.h2}>
                   {b.title.map((l, i) => (
-                    <span key={i}>{i ? " " : ""}{l}</span>
+                    <span key={i}>{i ? " " : ""}{fr(l)}</span>
                   ))}
                 </h3>
               )}

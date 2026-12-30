@@ -93,6 +93,7 @@
   }
   .follow {
     flex-direction: column;
+    align-items: stretch;
     gap: 12px;
     max-width: 720px;
     margin: 0 auto;
@@ -102,8 +103,22 @@
     font-size: 12px;
   }
   .follow ul {
+    /* une seule rangée, balayée au doigt jusqu'aux bords de l'écran */
+    flex-wrap: nowrap;
     gap: 0 32px;
+    margin-inline: calc(-1 * var(--gut));
+    padding-inline: var(--gut);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
     font-size: 17px;
+  }
+  .follow ul::-webkit-scrollbar {
+    display: none;
+  }
+  .follow li {
+    flex: none;
+    white-space: nowrap;
   }
   .follow li,
   .follow a {

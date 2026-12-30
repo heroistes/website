@@ -30,6 +30,9 @@ export async function expertiseMetadata(slug: string): Promise<Metadata> {
   };
 }
 
+// Rechargement complet, comme le menu (plantage mobile en navigation interne)
+const casesHref = "/cas-clients";
+
 /** Page d'une expertise (Figma « Final Pages »), même gabarit pour les cinq. */
 export default async function ExpertisePage({ slug }: { slug: string }) {
   const layout = getExpertise(slug);
@@ -107,8 +110,14 @@ export default async function ExpertisePage({ slug }: { slug: string }) {
           ))}
         </div>
 
-        {/* Tous les cas liés masqués (« Masquer du site ») : la section disparaît, elle revient avec eux */}
-        {cases.length > 0 && (
+        {/* Tous les cas liés masqués (« Masquer du site ») : un bouton remplace la section, elle revient avec eux */}
+        {cases.length === 0 ? (
+          <p className={styles.allCases} data-in>
+            <a href={casesHref} className="btn btn-primary">
+              Nos cas clients
+            </a>
+          </p>
+        ) : (
           <section className={styles.cases} aria-labelledby="cas-lies">
             <h2 id="cas-lies">
               <small>Découvrez</small> Nos cas clients.

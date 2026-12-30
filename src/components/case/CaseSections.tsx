@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import RichText from "@/components/RichText";
 import type { CaseImage, CaseLink, CasePart, CaseSection } from "@/content/cases";
+import { fr, longestWord } from "@/lib/typography";
+import { clean } from "@/sanity/lib/clean";
 import CaseCycle from "./CaseCycle";
 import CaseVideo from "./CaseVideo";
 import base from "./Case.module.css";
@@ -14,7 +16,7 @@ function Heading({ lines }: { lines: string[] }) {
   return (
     <h3 className={`${base.h2} ${styles.heading}`}>
       {lines.map((l, i) => (
-        <span key={i}>{i ? " " : ""}{l}</span>
+        <span key={i}>{i ? " " : ""}{fr(l)}</span>
       ))}
     </h3>
   );
@@ -112,12 +114,12 @@ export default function CaseSections({ sections }: { sections: CaseSection[] }) 
   return sections.map((s, i) => (
     <section key={i} className={`${base.section} ${base.chapter}`} style={vars({ "--ch-gap": s.gap })}>
       {s.title && (
-        <h2 className={`${base.display} ${base.chapterTitle}`} data-in>
+        <h2 className={`${base.display} ${base.chapterTitle}`} style={vars({ "--chars": longestWord(s.title.map(clean)) })} data-in>
           {s.title.map((l, j) => (
-            <span key={j}>{j ? " " : ""}{l}</span>
+            <span key={j}>{j ? " " : ""}{fr(l)}</span>
           ))}
           {s.subtitle?.map((l, j) => (
-            <span key={`s${j}`} className={styles.small}> {l}</span>
+            <span key={`s${j}`} className={styles.small}> {fr(l)}</span>
           ))}
         </h2>
       )}

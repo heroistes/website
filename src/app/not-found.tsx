@@ -42,7 +42,7 @@ export default function NotFound() {
           <p className={styles.text}>
             Chez Héroïstes, chaque action est jugée sur vos ventes. Même nos pages.{" "}
             <br />
-            Celle-ci n’a pas passé l’audit : nous l’avons arrêtée.
+            Celle-ci n’a pas passé l’audit&nbsp;: nous l’avons arrêtée.
           </p>
           <Link href="/" className={`btn btn-primary ${styles.cta}`}>
             Relancer la machine
