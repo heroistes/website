@@ -137,3 +137,8 @@
     animation: none;
   }
 }
+
+/* Mode maintenance : pas de lien LinkedIn dans le pied de page, comme sur /contact */
+.maintenance a[target="_blank"] {
+  display: none;
+}

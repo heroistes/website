@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { MAINTENANCE_PATH, isMaintenanceOn } from "@/lib/maintenance";
+import { MAINTENANCE_OPEN, MAINTENANCE_PATH, isMaintenanceOn } from "@/lib/maintenance";
 
 /**
- * Mode maintenance : toute URL publique est redirigée (307, temporaire) vers /contact.
+ * Mode maintenance : toute URL publique est redirigée (307, temporaire) vers /contact, sauf les pages légales.
  * Sans MAINTENANCE_MODE=on, ce fichier ne fait rien.
  */
 export function proxy(request: NextRequest) {
   if (!isMaintenanceOn()) return NextResponse.next();
-  if (request.nextUrl.pathname === MAINTENANCE_PATH) return NextResponse.next();
+  if (MAINTENANCE_OPEN.includes(request.nextUrl.pathname)) return NextResponse.next();
   const url = request.nextUrl.clone();
   url.pathname = MAINTENANCE_PATH;
   url.search = "";

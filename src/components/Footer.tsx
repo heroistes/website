@@ -305,8 +305,7 @@ export default function Footer({
           <p className={styles.copyright}>
             {f?.copyright || footer.copyright}{" "}
             <span className={styles.links}>
-              {/* Masqué en mode maintenance (voir contact.module.css) */}
-              <span data-legal>
+              <span>
                 <i aria-hidden="true">— </i>
                 <a href={mentionsLegales.href}>{mentionsLegales.title}</a>
               </span>{" "}
@@ -388,9 +387,7 @@ export default function Footer({
               traitement de votre demande. Elles sont conservées pendant 3&nbsp;ans et sont destinées aux services concernés de HÉROÏSTES.
               Conformément au RGPD, vous pouvez exercer vos droits d’accès, de rectification et de suppression de vos données personnelles en
               consultant notre page{" "}
-              <a href={politiqueConfidentialite.href} data-policy>
-                {politiqueConfidentialite.title}
-              </a>
+              <a href={politiqueConfidentialite.href}>{politiqueConfidentialite.title}</a>
               .
             </p>
           </form>

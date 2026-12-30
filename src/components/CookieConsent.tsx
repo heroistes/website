@@ -36,8 +36,8 @@ function applyAnalytics(allowed: boolean) {
   document.head.appendChild(s);
 }
 
-/** Bandeau de consentement : accepter, refuser (même poids visuel) ou personnaliser. `policyHref` absent en mode maintenance. */
-export default function CookieConsent({ policyHref }: { policyHref?: string }) {
+/** Bandeau de consentement : accepter, refuser (même poids visuel) ou personnaliser. */
+export default function CookieConsent({ policyHref }: { policyHref: string }) {
   const choice = useSyncExternalStore(subscribe, read, () => "serveur");
   const [reopened, setReopened] = useState(false);
   const [details, setDetails] = useState(false);
@@ -96,12 +96,8 @@ export default function CookieConsent({ policyHref }: { policyHref?: string }) {
         <p className={styles.text}>
           Avec votre accord, nous pouvons mesurer la fréquentation du site pour l’améliorer. Aucun cookie publicitaire. Vous pouvez changer d’avis à
           tout moment avec « Gérer les cookies », en bas de page.
-          {policyHref && (
-            <>
-              {" "}
-              <a href={policyHref}>Politique de confidentialité</a>
-            </>
-          )}
+          {" "}
+          <a href={policyHref}>Politique de confidentialité</a>
         </p>
         <form
           onSubmit={(e) => {

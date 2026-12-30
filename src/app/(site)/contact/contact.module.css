@@ -1,10 +1,4 @@
-/* Mode maintenance : aucun lien vers une autre page (LinkedIn, pages légales). L'adresse e-mail reste affichée. */
-.page a[target="_blank"],
-.page [data-legal] {
+/* Mode maintenance : pas de lien LinkedIn. L'adresse e-mail et les pages légales restent accessibles. */
+.page a[target="_blank"] {
   display: none;
-}
-/* La politique n'est pas accessible pendant la maintenance : son nom reste dans la mention RGPD, sans lien */
-.page [data-policy] {
-  pointer-events: none;
-  text-decoration: none;
 }

@@ -11,7 +11,6 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import CookieConsent from "@/components/CookieConsent";
 import { politiqueConfidentialite } from "@/content/legal";
-import { isMaintenanceOn } from "@/lib/maintenance";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
@@ -60,7 +59,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <SmoothScroll>{children}</SmoothScroll>
-      <CookieConsent policyHref={isMaintenanceOn() ? undefined : politiqueConfidentialite.href} />
+      <CookieConsent policyHref={politiqueConfidentialite.href} />
       <Cursor />
       <Suspense>
         <DraftTools />

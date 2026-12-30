@@ -37,7 +37,10 @@ export default function Header({
   anchorBase = "",
   contactBase = "",
   current,
+  logoOnly = false,
 }: {
+  /** Mode maintenance : le logo seul, sans menu. */
+  logoOnly?: boolean;
   /** Entrée correspondant à la page affichée. */
   current?: NavKey;
   /** Préfixe des liens `#ancre` : « / » hors de l'accueil, pour y revenir. */
@@ -97,6 +100,35 @@ export default function Header({
     else lenis?.start();
   }, [mobileOpen, lenisRef]);
 
+  // Flou progressif sous le menu : plus fort en haut, il s'efface vers le bas
+  const blur = (
+    <div className={styles.blur} aria-hidden="true">
+      <span />
+      <span />
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+  const brand = (
+    <a href={anchorBase ? "/" : "#accueil"} className={styles.brand} aria-label="Héroïstes, retour à l'accueil" onClick={navigate}>
+      {/* Deux variantes du symbole : la bonne s'affiche selon le fond (voir Header.module.css) */}
+      <span className={styles.markWrap}>
+        <LogoMark className={`${styles.mark} ${styles.markDark}`} variant="dark" />
+        <LogoMark className={`${styles.mark} ${styles.markLight}`} variant="light" />
+      </span>
+      <span>Héroïstes</span>
+    </a>
+  );
+
+  if (logoOnly)
+    return (
+      <header className={styles.header}>
+        {blur}
+        {brand}
+      </header>
+    );
+
   return (
     <>
       <header
@@ -104,22 +136,8 @@ export default function Header({
         data-open={active !== null || mobileOpen ? "true" : undefined}
         onMouseLeave={closeSoon}
       >
-        {/* Flou progressif sous le menu : plus fort en haut, il s'efface vers le bas */}
-        <div className={styles.blur} aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
-        </div>
-        <a href={anchorBase ? "/" : "#accueil"} className={styles.brand} aria-label="Héroïstes, retour à l'accueil" onClick={navigate}>
-          {/* Deux variantes du symbole : la bonne s'affiche selon le fond (voir Header.module.css) */}
-          <span className={styles.markWrap}>
-            <LogoMark className={`${styles.mark} ${styles.markDark}`} variant="dark" />
-            <LogoMark className={`${styles.mark} ${styles.markLight}`} variant="light" />
-          </span>
-          <span>Héroïstes</span>
-        </a>
+        {blur}
+        {brand}
 
         <nav className={styles.menu} aria-label="Navigation principale">
           <ul className={styles.top}>

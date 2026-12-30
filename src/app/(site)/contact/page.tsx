@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 /**
  * Page Contact du mode maintenance : la section contact du site (formulaire compris), seule,
- * sans header ni lien de navigation. Hors maintenance, l'adresse mène au
+ * sans header ni lien de navigation (sauf les pages légales). Hors maintenance, l'adresse mène au
  * formulaire de l'accueil (voir src/proxy.ts).
  */
 export default function ContactPage() {

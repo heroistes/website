@@ -4,12 +4,19 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import CaseEffects from "@/components/case/CaseEffects";
 import type { LegalContent } from "@/content/legal";
+import { isMaintenanceOn } from "@/lib/maintenance";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { fr } from "@/lib/typography";
 import styles from "./Legal.module.css";
 
 export function legalMetadata({ metaTitle: title, description, href }: LegalContent): Metadata {
-  return { title, description, alternates: { canonical: href }, openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website" } };
+  return {
+    title,
+    description,
+    alternates: { canonical: href },
+    openGraph: { title, description, siteName: "Héroïstes", locale: "fr_FR", type: "website" },
+    ...(isMaintenanceOn() && { robots: { index: false } }), // comme /contact
+  };
 }
 
 /** Texte avec liens [libellé](adresse) ; les sites tiers s'ouvrent dans un nouvel onglet. */
@@ -27,10 +34,11 @@ function Text({ children }: { children: string }) {
 
 /** Gabarit des pages légales : titre des pages Expertises, texte de la page L'agence, footer des pages détail. */
 export default function LegalPage({ content }: { content: LegalContent }) {
+  const maintenance = isMaintenanceOn();
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([content.title, content.href])} />
-      <SiteHeader anchorBase="/" />
+      <SiteHeader anchorBase="/" logoOnly={maintenance} />
       <main className={styles.page} data-case-dark>
         <CaseEffects />
         <header className={styles.head}>
@@ -63,7 +71,9 @@ export default function LegalPage({ content }: { content: LegalContent }) {
           ))}
         </div>
       </main>
-      <SiteFooter lead={[]} staticTone="light" flat hideTitle />
+      <div className={maintenance ? styles.maintenance : undefined}>
+        <SiteFooter lead={[]} staticTone="light" flat hideTitle />
+      </div>
     </>
   );
 }
