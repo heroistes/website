@@ -9,6 +9,7 @@ import { SETTINGS_QUERY } from "@/sanity/lib/queries";
 import type { SETTINGS_QUERY_RESULT } from "../../../sanity.types";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
+import PauseOffscreen from "@/components/PauseOffscreen";
 import CookieConsent from "@/components/CookieConsent";
 import { politiqueConfidentialite } from "@/content/legal";
 import { SITE_URL } from "@/lib/seo";
@@ -61,6 +62,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <SmoothScroll>{children}</SmoothScroll>
       <CookieConsent policyHref={politiqueConfidentialite.href} />
       <Cursor />
+      <PauseOffscreen />
       <Suspense>
         <DraftTools />
       </Suspense>

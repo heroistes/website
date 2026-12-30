@@ -47,14 +47,30 @@ function inside(poly: [number, number][], x: number, y: number) {
   return hit;
 }
 
-/** Particules réparties dans le volume des deux lames, avec direction et retard de dispersion */
-function buildParticles(THREE: typeof import("three"), COUNT: number) {
+/** Laisse le navigateur afficher une image avant l'étape suivante : une étape par image au plus */
+const pause = () => new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
+/** Entre deux tranches de calcul : rend la main sans attendre l'image suivante */
+const breathe = () => new Promise<void>((resolve) => setTimeout(resolve));
+const SLICE = 6; // ms de calcul au plus d'affilée
+
+/**
+ * Particules réparties dans le volume des deux lames, avec direction et retard de dispersion.
+ * Calculées par petites tranches : d'un seul bloc, elles figeaient la page pendant le défilement.
+ */
+async function buildParticles(THREE: typeof import("three"), COUNT: number, cancelled: () => boolean) {
   const blades = [polygonFromPath(BLADE_LEFT), polygonFromPath(BLADE_RIGHT)];
   const position = new Float32Array(COUNT * 3);
   const dir = new Float32Array(COUNT * 3);
   const delay = new Float32Array(COUNT);
   const rand = new Float32Array(COUNT);
-  for (let n = 0; n < COUNT; ) {
+  const v = new THREE.Vector3();
+  let since = performance.now();
+  for (let n = 0, tries = 0; n < COUNT; ) {
+    if (++tries % 200 === 0 && performance.now() - since > SLICE) {
+      await breathe();
+      if (cancelled()) return null;
+      since = performance.now();
+    }
     const x = Math.random() * 1.2 - 0.6;
     const y = Math.random() * 2 - 1;
     const b = blades.findIndex((p) => inside(p, x, y));
@@ -62,7 +78,9 @@ function buildParticles(THREE: typeof import("three"), COUNT: number) {
     const z = (Math.random() - 0.5) * 0.22 + (b === 0 ? -0.1 : 0.1); // lames décalées en profondeur
     position.set([x, y, z], n * 3);
     // Vers l'extérieur du logo, avec une part aléatoire en 3D
-    const v = new THREE.Vector3(x * 0.8, y * 0.5, 0).add(new THREE.Vector3().randomDirection());
+    v.randomDirection();
+    v.x += x * 0.8;
+    v.y += y * 0.5;
     v.z *= 0.35; // peu vers la caméra : sinon les particules envahissent tout l'écran
     v.normalize();
     dir.set([v.x, v.y, v.z], n * 3);
@@ -155,11 +173,20 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
 
   useEffect(() => {
     // three.js n'est chargé qu'à l'approche de la section, le navigateur au repos
-    let dispose: (() => void) | void;
+    let dispose: (() => void) | undefined;
     let dead = false;
-    const setup = (THREE: typeof import("three")) => {
+    const setup = async (THREE: typeof import("three")) => {
       const canvas = ref.current!;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Chaque étape lourde est séparée par une pause : la page reste fluide pendant la préparation
+      const count = innerWidth > 1024 ? COUNT_DESKTOP : COUNT_COMPACT;
+      await pause();
+      if (dead) return;
+      const geometry = await buildParticles(THREE, count, () => dead);
+      if (!geometry) return;
+      await pause();
+      if (dead) return;
 
       let renderer: THREE.WebGLRenderer;
       try {
@@ -167,6 +194,7 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
       } catch {
         return;
       }
+      renderer.debug.checkShaderErrors = false; // ce contrôle bloque la page en attendant la carte graphique
       const lite = liteGraphics();
       const dpr = lite ? 1 : Math.min(window.devicePixelRatio, 1.5);
       renderer.setPixelRatio(dpr);
@@ -177,8 +205,6 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
       camera.position.set(0, 0, 6);
 
-      const count = innerWidth > 1024 ? COUNT_DESKTOP : COUNT_COMPACT;
-      const geometry = buildParticles(THREE, count);
       const material = new THREE.ShaderMaterial({
         vertexShader: particleVertex,
         fragmentShader: particleFragment,
@@ -285,6 +311,32 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
       };
 
       let raf = 0;
+      const clean = () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("pointermove", onMove);
+        io.disconnect();
+        ro.disconnect();
+        geometry.dispose();
+        [material, kawase, composite].forEach((m) => m.dispose());
+        quad.geometry.dispose();
+        [rtScene, rtA, rtB, rtSoft].forEach((rt) => rt.dispose());
+        renderer.dispose();
+      };
+
+      // Programmes graphiques compilés en arrière-plan, chacun pour sa cible (texture ou écran)
+      const compile = async (s: THREE.Scene, c: THREE.Camera, target: THREE.WebGLRenderTarget | null) => {
+        await pause();
+        if (dead) return;
+        renderer.setRenderTarget(target);
+        await renderer.compileAsync(s, c);
+      };
+      await compile(scene, camera, rtScene);
+      quad.material = kawase;
+      await compile(quadScene, quadCamera, rtA);
+      quad.material = composite;
+      await compile(quadScene, quadCamera, null);
+      if (dead) return clean();
+
       if (reduce) {
         render(1); // logo assemblé, immobile
       } else {
@@ -302,22 +354,12 @@ export default function LogoSmoke3D({ className }: { className?: string }) {
       }
       canvas.style.opacity = "1";
 
-      return () => {
-        cancelAnimationFrame(raf);
-        window.removeEventListener("pointermove", onMove);
-        io.disconnect();
-        ro.disconnect();
-        geometry.dispose();
-        [material, kawase, composite].forEach((m) => m.dispose());
-        quad.geometry.dispose();
-        [rtScene, rtA, rtB, rtSoft].forEach((rt) => rt.dispose());
-        renderer.dispose();
-      };
+      dispose = clean;
     };
     const stop = onNear(ref.current!, () => {
       if (softwareGL()) return; // sans carte graphique : on garde l'image fixe
       import("three").then((THREE) => {
-        if (!dead) dispose = setup(THREE);
+        if (!dead) return setup(THREE);
       });
     });
     return () => {

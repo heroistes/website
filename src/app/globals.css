@@ -191,6 +191,13 @@ html.lenis body {
   }
 }
 
+/* Animations en boucle hors de l'écran : en pause (PauseOffscreen.tsx) */
+[data-offscreen],
+[data-offscreen]::before,
+[data-offscreen]::after {
+  animation-play-state: paused !important;
+}
+
 /* Effets VHS : grain, lignes de balayage, vignette */
 .fx-grain,
 .fx-scan,
